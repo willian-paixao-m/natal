@@ -90,9 +90,9 @@ textarea{resize:vertical;min-height:70px}
 @media(max-width:600px){.lbl{font-size:9px;padding:3px 7px 2px;letter-spacing:.08em}.lbl span{margin-left:4px}}
 </style>
 <div class="wrap"><section class="card room" aria-label="A mesa do nosso Natal">
-  <div class="hint"><span>Toque numa mesa para ver o que já vai ter</span><button type="button" id="motion" aria-pressed="true">Pausar movimento</button></div>
+  <div class="hint"><span>Toque numa mesa para ver o que já vai ter</span><button type="button" id="music" aria-pressed="false">🎵 Tocar música de Natal</button><button type="button" id="motion" aria-pressed="true">Pausar movimento</button></div>
   <div class="scene" id="sceneBox"><canvas id="scene" role="img" aria-label="Sala de Natal com mesa de entradas, mesa principal, doces, bar e árvore. Os convidados confirmados caminham pela sala e ficam perto da mesa do que vão levar."></canvas><div id="labels"></div></div>
-  <p class="petnote">Nossos saguis e lagartos moram aqui e circulam pela casa. Quem tiver receio de bicho, pode avisar no mural.</p>
+  <p class="petnote">Nossos saguis, lagartos e um saruê moram aqui e circulam pela casa. Quem tiver receio de bicho, pode avisar no mural.</p>
   <div id="zpanel"></div>
 </section></div>
 
@@ -201,6 +201,8 @@ const GH = {
 };
 const DEF = {title:'Natal em Família',hosts:'Willian & Camila',date:'Quinta-feira, 24 de dezembro de 2026',time:'15:00',place:'Rua das Graúnas, 285 - Chácaras Bartira',
   note:'🎅✨ Natal é tempo de reunir quem amamos, celebrar a vida e renovar a esperança.\n\nVamos nos encontrar em família para celebrar o nascimento de Jesus, compartilhar alegria e criar mais boas memórias juntos!\n\nContamos com vocês! ❤️\nConfirmem presença e ajudem a montar a nossa mesa: vejam o que cada um pode levar e deem suas ideias.',closeAt:'',needs:{}};
+const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'principal',name:'Massa'},{cat:'alcool',name:'Vinho'},{cat:'alcool',name:'Cervejas'}];
+const withHouse = (m) => { HOUSE.forEach((h, i) => { if (![...m.values()].some((d) => d.by === '__house' && nz(d.name) === nz(h.name))) m.set('h_' + i, {...h, by:'__house', byName:'A casa', at:0, note:'', veg:false, ask:false, virtual:true}); }); return m; };
 const ST = {yes:'Vou',maybe:'Talvez',no:'Não posso'};
 const S = {db:null,user:null,uid:null,host:false,canWrite:false,loading:true,tab:'quem',info:{...DEF},
   guests:new Map(),dishes:new Map(),posts:new Map(),msgs:[],likes:new Map(),open:new Set(),
@@ -359,7 +361,7 @@ function thread(target) {
 }
 const nMsgs = (t) => S.msgs.filter((m) => m.target === t).length;
 function dishRow(d) {
-  const mine = d.by && d.by === S.uid, canDel = S.host || (mine && !S.closed);
+  const mine = d.by && d.by === S.uid, canDel = !d.virtual && (S.host || (mine && !S.closed));
   const who = d.by === '__house' ? '<span class="tag">por conta da casa</span>' : d.by ? `<span class="who">${av(nameOf(d.by, d.byName))}${esc(nameOf(d.by, d.byName))}</span>` : (S.canWrite && myName() && !S.closed ? `<button class="btn sm" data-act="claim" data-id="${d.id}">Eu levo</button>` : '<span class="tag open">em aberto</span>');
   const t = 'dish:' + d.id, k = 'd:' + d.id, n = nMsgs(t);
   const del = canDel ? (S.cd === k ? `<button class="btn red sm" data-act="delok" data-k="${k}">Confirmar</button>` : `<button class="lk" data-act="del" data-k="${k}">remover</button>`) : '';
@@ -465,7 +467,7 @@ function draw() {
   for (const f of figs.values()) items.push({d: f.d, f: () => fig(f)});
   for (const p of pets) items.push(p.perch
     ? {d: 0.11, f: () => { cx.save(); cx.translate(XX(p.perch, 0.1), YY(0.1)); const s2 = Wd(0.1) * 1.1; cx.scale(s2, s2); cx.translate(p.px, p.py); cx.scale(p.dir, 1); sagui(p); cx.restore(); }}
-    : {d: p.d, f: () => { cx.save(); cx.translate(XX(p.x, p.d), YY(p.d)); const s2 = Wd(p.d) * 1.2; cx.scale(s2 * p.dir, s2); ell(0, 0, 12, 3, 'rgba(0,0,0,.28)'); (p.k === 'sagui' ? sagui : lagarto)(p); cx.restore(); }});
+    : {d: p.d, f: () => { cx.save(); cx.translate(XX(p.x, p.d), YY(p.d)); const s2 = Wd(p.d) * 1.2; cx.scale(s2 * p.dir, s2); ell(0, 0, 12, 3, 'rgba(0,0,0,.28)'); (p.k === 'sagui' ? sagui : p.k === 'sarue' ? sarue : lagarto)(p); cx.restore(); }});
   items.sort((a, b) => a.d - b.d).forEach((it) => it.f());
   cx.setTransform(1, 0, 0, 1, 0, 0);
 }
@@ -501,7 +503,8 @@ const pets = [
   {k:'sagui', perch:760, px:34, py:-57, ph:2.1, dir:-1},
   {k:'sagui', perch:895, px:-40, py:-14, ph:1.3, dir:1},
   {k:'lagarto', x:470, d:0.7, tx:300, td:0.9, spd:22, ph:0.9, dir:-1, pause:0},
-  {k:'lagarto', x:700, d:0.88, tx:860, td:0.62, spd:18, ph:2.7, dir:1, pause:2}
+  {k:'lagarto', x:700, d:0.88, tx:860, td:0.62, spd:18, ph:2.7, dir:1, pause:2},
+  {k:'sarue', x:540, d:0.82, tx:200, td:0.9, spd:26, ph:1.7, dir:-1, pause:1}
 ];
 function sagui(p) {
   const w = p.walk ? Math.sin(T * 16 + p.ph) * 3 : 0, sw = Math.sin(T * 2 + p.ph) * 5; cx.save(); cx.scale(1.45, 1.45); cx.lineCap = 'round';
@@ -509,6 +512,13 @@ function sagui(p) {
   cx.setLineDash([2.5, 3]); cx.strokeStyle = '#d8cbb8'; cx.beginPath(); cx.moveTo(-6, -9); cx.quadraticCurveTo(-21, -9 + sw * 0.3, -16 + sw, -27); cx.stroke(); cx.setLineDash([]);
   cx.lineWidth = 2; cx.strokeStyle = '#6b5a4a'; cx.beginPath(); cx.moveTo(-3, -6); cx.lineTo(-3 + w, 0); cx.moveTo(4, -6); cx.lineTo(4 - w, 0); cx.stroke();
   ell(0, -10, 8, 5, '#9a8570'); ell(3, -9, 4, 3, '#c9b79e'); ell(8, -15, 4.6, 4.4, '#5b4a3d'); ell(9.6, -14, 2.8, 2.6, '#eadbc6'); ell(4.8, -19, 2.1, 3.6, '#f7f0e1'); ell(9, -20, 1.8, 3.2, '#f7f0e1'); ell(10.4, -15.2, 0.8, 0.8, '#111'); cx.restore();
+}
+function sarue(p) {
+  const w = p.walk ? Math.sin(T * 9 + p.ph) * 3 : 0, tw = Math.sin(T * 1.6 + p.ph) * 4; cx.save(); cx.scale(1.35, 1.35); cx.lineCap = 'round';
+  cx.lineWidth = 3.2; cx.strokeStyle = '#d9a7a0'; cx.beginPath(); cx.moveTo(-11, -8); cx.quadraticCurveTo(-24, -6 + tw, -30, -16 + tw * 0.6); cx.stroke();
+  cx.lineWidth = 2; cx.strokeStyle = '#5a5249'; cx.beginPath(); cx.moveTo(-6, -5); cx.lineTo(-7 + w, 0); cx.moveTo(-1, -5); cx.lineTo(0 - w, 0); cx.moveTo(6, -5); cx.lineTo(7 + w, 0); cx.moveTo(10, -5); cx.lineTo(10 - w, 0); cx.stroke();
+  ell(-1, -9, 13, 6.5, '#8e877c'); ell(-2, -10.5, 9, 4, '#b7b0a3'); ell(11, -10, 6, 4.6, '#f3eee4'); ell(18, -8.6, 4.4, 2.2, '#f3eee4'); ell(22, -8.4, 1.5, 1.3, '#e58f95');
+  ell(7, -15, 2.2, 2.6, '#3f3a35'); ell(7.4, -14.6, 1.1, 1.4, '#e6a7a7'); ell(12, -9.8, 1, 1, '#111'); ell(11.4, -12.6, 3.4, 1.1, '#5a5249'); cx.restore();
 }
 function lagarto(p) {
   const wig = Math.sin(T * (p.walk ? 11 : 2) + p.ph) * (p.walk ? 3 : 1), w = p.walk ? Math.sin(T * 11 + p.ph) * 3 : 0; cx.save(); cx.scale(1.3, 1.3); cx.lineCap = 'round';
@@ -538,6 +548,16 @@ function kick() { if (!motion || reduce) { syncFigs(); draw(); return; } if (!ru
 document.addEventListener('visibilitychange', kick);
 new ResizeObserver(() => { size(); kick(); draw(); }).observe(box);
 const mb = $('#motion'); if (reduce) { mb.textContent = 'Retomar movimento'; mb.setAttribute('aria-pressed', 'false'); }
+const mus = (() => {
+  const N = {C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99};
+  const JB = [['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2]];
+  const WW = [['G4',1],['C5',1],['C5',.5],['D5',.5],['C5',.5],['B4',.5],['A4',1],['A4',1],['A4',1],['D5',1],['D5',.5],['E5',.5],['D5',.5],['C5',.5],['B4',1],['G4',1],['G4',1],['E5',1],['E5',.5],['F5',.5],['E5',.5],['D5',.5],['C5',1],['A4',1],['G4',.5],['G4',.5],['A4',1],['D5',1],['B4',1],['C5',3]];
+  let ac = null, on = false, tm = null, vol = null;
+  const play = (f, t, d) => { const o = ac.createOscillator(), g = ac.createGain(), o2 = ac.createOscillator(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d * 0.95 + 0.25); o.connect(g); o2.connect(g); g.connect(vol); o.start(t); o2.start(t); o.stop(t + d + 0.4); o2.stop(t + d + 0.4); };
+  const loop = (i) => { if (!on) return; const song = i % 2 ? WW : JB, beat = 0.34; let t = ac.currentTime + 0.1; for (const [n, b] of song) { play(N[n], t, b * beat); t += b * beat; } tm = setTimeout(() => loop(i + 1), (t - ac.currentTime) * 1000 + 900); };
+  return { toggle() { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; ac = new A(); vol = ac.createGain(); vol.gain.value = 0.16; vol.connect(ac.destination); } on = !on; if (on) { ac.resume(); loop(0); } else { clearTimeout(tm); const old = ac; ac = null; old.close(); } return on; } };
+})();
+const mu = $('#music'); mu.addEventListener('click', () => { const on = mus.toggle(); mu.textContent = on ? '🔇 Parar música' : '🎵 Tocar música de Natal'; mu.setAttribute('aria-pressed', !!on); });
 mb.addEventListener('click', () => { motion = !motion; mb.textContent = motion ? 'Pausar movimento' : 'Retomar movimento'; mb.setAttribute('aria-pressed', motion); kick(); draw(); });
 cv.addEventListener('click', (ev) => {
   const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * VW, y = (ev.clientY - r.top) / r.height * VH;
@@ -664,6 +684,7 @@ document.addEventListener('keydown', (ev) => {
 /* ---------- Dados em tempo real ---------- */
 const mapOf = (snap) => { const m = new Map(); snap.docs.forEach((d) => m.set(d.id, d.data())); return m; };
 function listen(name, apply) { S.db.collection(name).onSnapshot((snap) => { apply(snap); S.loading = false; render(); }, () => { S.loading = false; render(); }); }
+S.dishes = withHouse(S.dishes);
 size(); render();
 (async () => {
   const timer = setTimeout(() => { S.loading = false; render(); }, 10000);
@@ -675,7 +696,7 @@ size(); render();
     S.canWrite = (await user.can('data.write')) !== false && !!S.uid;
     db.doc('event/info').onSnapshot((s) => { S.info = s.exists ? {...DEF, ...s.data(), needs:(s.data().needs || {})} : {...DEF}; render(); }, () => {});
     listen('guests', (s) => { S.guests = mapOf(s); clearTimeout(timer); });
-    listen('dishes', (s) => { S.dishes = mapOf(s); });
+    listen('dishes', (s) => { S.dishes = withHouse(mapOf(s)); });
     listen('posts', (s) => { S.posts = mapOf(s); });
     listen('likes', (s) => { S.likes = mapOf(s); });
     listen('msgs', (s) => { S.msgs = s.docs.map((d) => ({id:d.id, ...d.data()})); });
