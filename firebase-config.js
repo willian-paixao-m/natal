@@ -11,3 +11,4 @@ window.FIREBASE_CONFIG = {
 window.HOST_EMAILS = ["EMAIL_DO_WILLIAN@gmail.com", "EMAIL_DA_CAMILA@gmail.com"];
 // Número que recebe as respostas por WhatsApp (com DDI e DDD, só números). Ex.: 5511999999999
 window.WA_NUMBER = "";
+window.WA_LIST = [{nome: "Willian", n: "5511996352422"}, {nome: "Camila", n: "5514991474294"}];

@@ -218,7 +218,7 @@ const myName = () => (myG() && myG().name) || '';
 const nameOf = (uid, fb) => (S.guests.get(uid) && S.guests.get(uid).name) || fb || 'Alguém';
 const pplOf = (g) => (g.status === 'yes' || g.status === 'maybe') ? (+g.adults || 1) + (+g.kids || 0) : 0;
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
-const wa = (t) => 'https://wa.me/' + String(window.WA_NUMBER || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
+const wa = (t, n) => 'https://wa.me/' + String(n || window.WA_NUMBER || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
 const val = (k) => String(D[k] ?? '').trim();
 const nz = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const takenBy = (name) => { const n = nz(name); if (!n) return null; for (const d of S.dishes.values()) if (d.by && d.by !== S.uid && nz(d.name) === n) return nameOf(d.by, d.byName); return null; };
@@ -286,7 +286,7 @@ function rsvpHTML() {
   if (!S.canWrite) {
     const t = `Olá, ${i.hosts}! Confirmo presença no ${i.title}. Somos ___ adultos e ___ crianças. Vou levar para comer: ___ e para beber: ___`;
     return `<div class="card"><h2>Confirmar presença</h2><p class="sub">${S.loading ? 'Carregando…' : 'Para responder aqui na página, peça a liberação de acesso aos anfitriões. Enquanto isso, responda pelo WhatsApp:'}</p>
-    <a class="btn" href="${wa(t)}" target="_blank" rel="noopener">Responder pelo WhatsApp</a></div>`;
+    ${(window.WA_LIST && window.WA_LIST.length ? window.WA_LIST : [{nome:'', n:''}]).map((c) => `<a class="btn" style="margin:4px 6px 4px 0" href="${wa(t, c.n)}" target="_blank" rel="noopener">${c.nome ? (c.nome === 'Camila' ? 'Responder à Camila' : 'Responder ao ' + esc(c.nome)) : 'Responder pelo WhatsApp'}</a>`).join('')}</div>`;
   }
   if (!myName()) return '';
   const g = myG() || {};
