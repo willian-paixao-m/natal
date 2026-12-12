@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natal em Família</title>
+<meta name="claude:search" content="Convite de Natal em família com moldura vermelha e dourada, uma sala ilustrada com mesas, bar e árvore onde os convidados confirmados circulam, confirmação de presença, escolha de prato e bebida para levar e um mural de conversa entre anfitriões e convidados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Ms+Madi&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#5a0e1a;--deep:#3a0610;--surf:#4b0b17;--ink:#fdf0e4;--mute:#e3b3a4;--line:#8f2c3a;--soft:#601322;--accent:#ff6a5b;--gold:#e8c27a;--pine:#79c9a2;--btn:#2f060d;--script:'Ms Madi',cursive;--caps:'Josefin Sans',system-ui,sans-serif;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--grain),radial-gradient(120% 55% at 50% 0%,#7d1a2c,transparent 62%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+.frame{position:relative;text-align:center;border:1px solid var(--line);border-radius:3px;margin:26px 0 24px;padding:50px 24px 36px;background:radial-gradient(80% 90% at 50% 30%,rgba(255,255,255,.05),transparent 70%)}
+.frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(143,44,58,.7);border-radius:2px;pointer-events:none}
+.frame::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:var(--bg);border:1px solid var(--accent);transform:translateX(-50%) rotate(45deg)}
+.cn{position:absolute;width:32px;height:32px;fill:none;stroke:var(--accent);stroke-width:1}
+.cn.tl{left:14px;top:14px}.cn.tr{right:14px;top:14px;transform:scaleX(-1)}.cn.bl{left:14px;bottom:14px;transform:scaleY(-1)}.cn.br{right:14px;bottom:14px;transform:scale(-1,-1)}
+.sp{position:absolute;width:12px;fill:var(--accent);opacity:.85;animation:tw 4s ease-in-out infinite}
+.sp.a{left:9%;top:46%}.sp.b{right:9%;top:46%;animation-delay:-2s}
+@keyframes tw{50%{opacity:.3;transform:scale(.65) rotate(20deg)}}
+.kick{margin:0;font:700 12px/1 var(--caps);letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(54px,11vw,92px)/1.02 var(--script);margin:14px 0 2px;transform:rotate(-2deg)}
+.orn{display:block;width:min(240px,60%);height:14px;margin:6px auto 0;fill:none;stroke:var(--accent);stroke-width:1;stroke-linecap:round}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font:600 13px/1.4 var(--caps);letter-spacing:.2em;text-transform:uppercase}
+.meta span+span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:18px;border:1px solid var(--accent);transform:rotate(45deg) translateY(-1px)}
+.note{margin:22px auto 0;white-space:pre-line;color:#f3dccd;max-width:54ch}
+.dl{margin:10px 0 0;font:600 12px var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.going{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font:600 13px var(--caps);letter-spacing:.08em}
+.stack{display:flex}
+.av{--c:#888;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:inline-grid;place-items:center;font:700 11px system-ui;flex:none;border:2px solid var(--bg)}
+.stack .av+.av{margin-left:-8px}
+@media(max-width:600px){.frame{padding:44px 16px 32px}.meta{flex-direction:column;align-items:center;gap:8px;letter-spacing:.14em}.meta span+span::before{display:none}.sp{display:none}}
+</style>
+<header><div class="wrap"><div class="frame" id="hero"></div></div></header>
+
+<style>
+main{padding:0 0 90px}
+.card{background:rgba(75,11,23,.92);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:18px;outline:1px solid rgba(143,44,58,.45);outline-offset:4px}
+.card h2{font:700 14px var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.seg button,.chip{padding:12px 8px;border-radius:4px;border:1px solid var(--line);background:var(--btn);cursor:pointer;font:700 13px var(--caps);letter-spacing:.12em;text-transform:uppercase}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#4b0b17}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.stp .c{display:flex;align-items:center;gap:12px}
+.stp .c button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--btn);cursor:pointer;font-size:18px;line-height:1}
+.stp .c b{min-width:20px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:4px;border:1px solid var(--accent);background:var(--btn);color:var(--ink);font:700 13px var(--caps);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover:not(:disabled){background:#1f0409}
+.btn.alt{border-color:var(--line);color:var(--mute)}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:12px}
+.btn.red{background:var(--accent);color:#3a0610}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:is(.btn,.seg button,.tabs button,.chip,input,textarea,select,.lbl,.lk):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.f{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:13px;color:var(--mute)}
+input,select,textarea{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--deep);width:100%}
+textarea{resize:vertical;min-height:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.f{flex:1 1 140px}
+.err{background:rgba(255,106,91,.14);border:1px solid var(--accent);padding:10px 14px;border-radius:4px;margin-bottom:14px;font-size:14px}
+.mine{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.mine p{margin:0}
+</style>
+<main><div class="wrap">
+  <div id="msg" aria-live="polite"></div>
+  <div id="gate"></div>
+  <div id="rsvp"></div>
+</div>
+<style>
+.room{padding:0;overflow:hidden}
+.hint{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font:700 12px var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hint button{border:0;background:none;padding:0;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.scene{position:relative;aspect-ratio:1000/560;background:#2a050b}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.lbl{position:absolute;transform:translate(-50%,-100%);padding:5px 12px 4px;border-radius:999px;border:1px solid rgba(253,240,228,.25);background:rgba(58,6,16,.78);backdrop-filter:blur(4px);font:700 11px var(--caps);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.lbl span{color:var(--gold);margin-left:6px}
+.lbl.sel{border-color:var(--accent)}
+.zp{padding:16px 18px;border-top:1px solid var(--line)}
+.zp h3{font:700 14px var(--caps);letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
+@media(max-width:600px){.lbl{font-size:9px;padding:3px 7px 2px;letter-spacing:.08em}.lbl span{margin-left:4px}}
+</style>
+<div class="wrap"><section class="card room" aria-label="A mesa do nosso Natal">
+  <div class="hint"><span>Toque numa mesa para ver o que já vai ter</span><button type="button" id="motion" aria-pressed="true">Pausar movimento</button></div>
+  <div class="scene" id="sceneBox"><canvas id="scene" role="img" aria-label="Sala de Natal com mesa de entradas, mesa principal, doces, bar e árvore. Os convidados confirmados caminham pela sala e ficam perto da mesa do que vão levar."></canvas><div id="labels"></div></div>
+  <p class="petnote">Nossos saguis e lagartos moram aqui e circulam pela casa. Quem tiver receio de bicho, pode avisar no mural.</p>
+  <div id="zpanel"></div>
+</section></div>
+
+<style>
+.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;padding:10px 14px;border:0;border-radius:999px;background:none;cursor:pointer;font:700 12px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.gh{font:700 13px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:22px 0 6px;display:flex;gap:8px;align-items:baseline}
+.gh span{color:var(--mute)}
+.gr{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gr .t{flex:1}
+.gr small,.it small{display:block;color:var(--mute);font-size:13px}
+.lk{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:4px 2px}
+.lk:hover{color:var(--ink)}
+.cat{margin-top:22px}
+.cat header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cat h3{font:700 14px var(--caps);letter-spacing:.14em;text-transform:uppercase;margin:0}
+.cat .n{font-size:13px;color:var(--gold);white-space:nowrap}
+.meter{height:3px;background:var(--line);border-radius:4px;margin:6px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}
+.it .top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(121,201,162,.16);color:var(--pine);margin-left:6px;font-weight:700;white-space:nowrap}
+.tag.open{background:rgba(232,194,122,.16);color:var(--gold)}
+.who{display:flex;align-items:center;gap:8px;font-size:14px}
+.who .av{width:24px;height:24px;font-size:10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+.post{padding:16px 0;border-bottom:1px solid var(--line)}
+.post.pinned{background:rgba(232,194,122,.08);margin:0 -12px;padding:16px 12px;border-radius:6px;border-bottom:0}
+.ph{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.ph b{color:var(--ink)}
+.ph .av{width:24px;height:24px;font-size:10px}
+.kind{font:700 11px var(--caps);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.kind.ok{color:var(--pine)}
+.post p.tx{margin:8px 0;white-space:pre-line}
+.thread{margin:8px 0 0 12px;padding-left:12px;border-left:2px solid var(--line)}
+.msg{padding:6px 0;font-size:15px}
+.msg .ph{font-size:12px}
+.msg .tx{white-space:pre-line}
+.rep{display:flex;gap:8px;margin-top:8px}
+.rep input{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#4b0b17;padding:10px 16px;border-radius:6px;font-size:14px;z-index:20;max-width:90vw}
+</style>
+<div class="wrap"><nav class="tabs" id="tabs" aria-label="Seções"></nav><div id="view"></div></div>
+</main>
+
+<style>
+.slot{margin:16px 0 0;padding:14px 0 0;border:0;border-top:1px solid var(--line)}
+.slot .sl{font:700 13px var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;gap:8px;align-items:center}
+.sl i{font-style:normal;color:var(--accent);animation:tw 3s ease-in-out infinite}
+.slot .chips{margin:10px 0}
+.chip{padding:8px 14px;border-radius:999px;font-size:12px;letter-spacing:.08em}
+.chip.host{border-color:var(--gold);color:var(--gold)}
+.chip.host[aria-pressed=true]{color:#4b0b17}
+.chip.own{border-style:dashed}
+.chip.dup small{color:var(--gold)}
+.chip .x{margin-left:6px;opacity:.7}
+.maplink{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.banner{margin:0 0 14px;padding:10px 14px;border:1px solid var(--gold);border-radius:6px;font-size:14px;color:var(--gold)}
+.chip small{font:600 11px system-ui;letter-spacing:.02em;text-transform:none}
+.warn{margin:6px 0 0;font-size:13px;color:var(--gold)}
+.petnote{margin:0;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true]{animation:pop .25s ease}
+@keyframes pop{50%{transform:scale(1.07)}}
+.ownbox{margin-top:8px;padding:12px;border:1px dashed var(--gold);border-radius:6px;background:rgba(232,194,122,.06);animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.ownbox .tt{margin:0 0 8px;font:italic 400 24px/1.1 var(--script);color:var(--gold)}
+.ownw{position:relative}
+.ownw input{position:relative;background:transparent}
+.ghost{position:absolute;left:13px;right:13px;top:50%;transform:translateY(-50%);color:var(--mute);opacity:.85;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.ghost.in{animation:gin .7s ease}
+@keyframes gin{from{opacity:0;transform:translateY(-35%)}}
+.ownw input:not(:placeholder-shown)~.ghost{display:none}
+.okl{margin:8px 0 0;color:var(--pine)}
+.need{margin:14px 0 0;font-size:13px;color:var(--gold)}
+</style>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="adapter.js"></script>
+<script>
+(() => {
+const CATS = [
+  {id:'entrada',n:'Entradas e petiscos'},{id:'principal',n:'Pratos principais'},{id:'acomp',n:'Acompanhamentos e saladas'},
+  {id:'sobremesa',n:'Sobremesas'},{id:'bebida',n:'Bebidas sem álcool'},{id:'alcool',n:'Bebidas alcoólicas'},{id:'outros',n:'Gelo, descartáveis e outros'}
+];
+const ZONES = [
+  {id:'entrada',n:'Entradas',short:'Entradas',cats:['entrada'],x:150,h:78,prop:'small'},
+  {id:'mesa',n:'Mesa principal',short:'Mesa',cats:['principal','acomp'],x:350,h:96,prop:'long'},
+  {id:'doces',n:'Doces',short:'Doces',cats:['sobremesa'],x:560,h:112,prop:'cake'},
+  {id:'bar',n:'Bar',short:'Bar',cats:['bebida','alcool'],x:760,h:100,prop:'bar'}
+];
+const ZMAP = {entrada:'entrada',principal:'mesa',acomp:'mesa',sobremesa:'doces',bebida:'bar',alcool:'bar'};
+const GROUP = {eat:['entrada','principal','acomp','sobremesa'], drink:['bebida','alcool']};
+const EAT_DEF = [['Salada','acomp'],['Farofa','acomp'],['Maionese','acomp'],['Torta salgada','entrada'],['Pavê','sobremesa'],['Rabanada','sobremesa'],['Frutas','sobremesa']];
+const DRINK_DEF = [['Suco','bebida'],['Refrigerante','bebida'],['Água com gás','bebida'],['Vinho ou espumante','alcool']];
+const OWN_CATS = {eat:[['principal','Prato principal'],['entrada','Entrada'],['acomp','Acompanhamento'],['sobremesa','Sobremesa']], drink:[['bebida','Sem álcool'],['alcool','Com álcool']]};
+const GH = {
+  eat:['A receita da vovó que todo mundo pede de novo…','O sabor que lembra o Natal da sua infância…','Aquele prato que deixa a casa em silêncio de tão bom…','Algo feito com carinho para dividir com todos…'],
+  drink:['Um brinde à união: o que vai no copo?','A bebida que combina com risadas até tarde…','Algo gelado, ou quentinho, para celebrar juntos…','O que você levantaria no brinde da meia-noite?']
+};
+const DEF = {title:'Natal em Família',hosts:'Willian & Camila',date:'Quinta-feira, 24 de dezembro de 2026',time:'15:00',place:'Rua das Graúnas, 285 - Chácaras Bartira',
+  note:'🎅✨ Natal é tempo de reunir quem amamos, celebrar a vida e renovar a esperança.\n\nVamos nos encontrar em família para celebrar o nascimento de Jesus, compartilhar alegria e criar mais boas memórias juntos!\n\nContamos com vocês! ❤️\nConfirmem presença e ajudem a montar a nossa mesa: vejam o que cada um pode levar e deem suas ideias.',closeAt:'',needs:{}};
+const ST = {yes:'Vou',maybe:'Talvez',no:'Não posso'};
+const S = {db:null,user:null,uid:null,host:false,canWrite:false,loading:true,tab:'quem',info:{...DEF},
+  guests:new Map(),dishes:new Map(),posts:new Map(),msgs:[],likes:new Map(),open:new Set(),
+  log:[],renaming:false,closed:false,rv:null,editRv:false,addOpen:false,editEv:false,addG:false,pk:'ideia',cd:null,err:'',sel:null};
+const D = {}; let GI = 0;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL = ['#b0483f','#2f8a68','#b88a2c','#4b6fb0','#9a5a9a','#3d8a90','#a8683b','#6b8a3a'];
+const hue = (s) => { let h = 0; for (const c of String(s || '?')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; };
+const av = (n) => `<span class="av" style="--c:${hue(n)}" aria-hidden="true">${esc(String(n || '?').trim().charAt(0).toUpperCase())}</span>`;
+const rtf = new Intl.RelativeTimeFormat('pt-BR', {numeric:'auto'});
+const ago = (t) => { const s = (t - Date.now()) / 1000, a = Math.abs(s); if (a < 60) return 'agora'; if (a < 3600) return rtf.format(Math.round(s / 60), 'minute'); if (a < 86400) return rtf.format(Math.round(s / 3600), 'hour'); return rtf.format(Math.round(s / 86400), 'day'); };
+const myG = () => S.guests.get(S.uid) || null;
+const myName = () => (myG() && myG().name) || '';
+const nameOf = (uid, fb) => (S.guests.get(uid) && S.guests.get(uid).name) || fb || 'Alguém';
+const pplOf = (g) => (g.status === 'yes' || g.status === 'maybe') ? (+g.adults || 1) + (+g.kids || 0) : 0;
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const wa = (t) => 'https://wa.me/' + String(window.WA_NUMBER || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
+const val = (k) => String(D[k] ?? '').trim();
+const nz = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const takenBy = (name) => { const n = nz(name); if (!n) return null; for (const d of S.dishes.values()) if (d.by && d.by !== S.uid && nz(d.name) === n) return nameOf(d.by, d.byName); return null; };
+const ownWarn = (g) => { const n = val('own_' + g), t = takenBy(n); return t ? (t === 'A casa' ? `${n}: a casa já tem. Pode levar também, sem problema.` : `${n} também será levado por ${t.split(' ')[0]}. Sem problema, pode repetir.`) : ''; };
+
+async function w(fn) {
+  if (!S.canWrite) { S.err = 'Seu acesso a esta página é só de leitura. Peça ao Willian ou à Camila para liberar sua participação.'; render(); return false; }
+  try { await fn(); if (S.err) { S.err = ''; render(); } return true; }
+  catch (e) {
+    if (e && e.message === 'taken') { S.err = 'Esse item acabou de ser pego por outra pessoa. Escolha outra opção.'; if (S.rv) for (const g of ['eat', 'drink']) if (S.rv[g]) S.rv[g].sel = S.rv[g].sel.filter((x) => !x.startsWith('o:')); }
+    else S.err = 'Não consegui salvar agora. Tente novamente em instantes.';
+    render(); return false;
+  }
+}
+
+const closeTs = () => { const c = S.info.closeAt; if (!c) return null; const t = Date.parse(c + '-03:00'); return isNaN(t) ? null : t; };
+const isClosed = () => { const t = closeTs(); return !!t && Date.now() >= t && !S.host; };
+function fmtClose() { const t = closeTs(); if (!t) return ''; const o = {timeZone:'America/Sao_Paulo'}, p = new Date(t).toLocaleTimeString('pt-BR', {...o, hour:'2-digit', minute:'2-digit'}); if (p === '00:00') return new Date(t - 60000).toLocaleDateString('pt-BR', {...o, day:'numeric', month:'long'}) + ' (meia-noite)'; return new Date(t).toLocaleDateString('pt-BR', {...o, day:'numeric', month:'long'}) + ' às ' + p; }
+const snip = (t) => t.length > 70 ? t.slice(0, 70) + '…' : t;
+async function logAct(text) { if (!S.db || !S.uid) return; try { await S.db.collection('log').add({at:Date.now(), by:S.uid, byName:myName(), text}); } catch (e) {} }
+
+/* ---------- Cabeçalho ---------- */
+const CORNER = '<path d="M1 33V15Q1 1 15 1h18M7 33V18Q7 7 18 7h15"/><path d="M15 12l3 3-3 3-3-3z"/>';
+function heroHTML() {
+  const i = S.info, g = [...S.guests.values()], gy = [...S.guests.values()].filter((x) => x.status === 'yes');
+  const yes = gy.reduce((a, x) => a + pplOf(x), 0), maybe = g.filter((x) => x.status === 'maybe').reduce((a, x) => a + pplOf(x), 0);
+  const stack = gy.slice(0, 4).map((x) => av(x.name)).join('') + (gy.length > 4 ? `<span class="av" style="--c:#3a0610">+${gy.length - 4}</span>` : '');
+  return ['tl', 'tr', 'bl', 'br'].map((c) => `<svg class="cn ${c}" viewBox="0 0 34 34" aria-hidden="true">${CORNER}</svg>`).join('') +
+  '<svg class="sp a" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0Q11 9 20 10 11 11 10 20 9 11 0 10 9 9 10 0z"/></svg><svg class="sp b" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0Q11 9 20 10 11 11 10 20 9 11 0 10 9 9 10 0z"/></svg>' +
+  `<p class="kick">${myName() ? esc(myName().split(' ')[0]) + ', você' : 'Você'} está convidado(a) para o</p><h1>${esc(i.title)}</h1>
+  <svg class="orn" viewBox="0 0 260 14" aria-hidden="true"><path d="M22 7H112M148 7H238"/><path d="M8 7l8-5M8 7l8 5M252 7l-8-5M252 7l-8 5"/><path d="M130 1.5l5.5 5.5-5.5 5.5-5.5-5.5z"/></svg>
+  <div class="meta"><span>${esc(i.date)}</span>${i.time ? `<span>${esc(i.time)}</span>` : ''}<span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.place)}" target="_blank" rel="noopener">📍 ${esc(i.place)} · abrir no mapa</a></span></div>
+  ${i.note ? `<p class="note">${esc(i.note)}</p>` : ''}${closeTs() ? `<p class="dl">${Date.now() >= closeTs() ? 'Respostas encerradas em ' : 'Responda até '}${esc(fmtClose())}</p>` : ''}
+  <div class="going"><div class="stack">${stack}</div><span>${plural(yes, 'pessoa confirmada', 'pessoas confirmadas')}${maybe ? ' · ' + maybe + ' talvez' : ''}</span></div>`;
+}
+
+function gateHTML() {
+  if (!S.canWrite || !S.uid || myName()) return '';
+  return `<div class="card"><h2>Como você quer aparecer para a família?</h2><p class="sub">Seu nome fica visível para todos que abrirem este convite.</p>
+  <label class="f">Seu nome<input data-d="myname" autocomplete="name" placeholder="Ex.: Tia Rose"></label><button class="btn" data-act="name">Continuar</button></div>`;
+}
+
+/* ---------- Confirmação + o que levar ---------- */
+const mineIn = (g) => [...S.dishes.values()].filter((d) => d.by === S.uid && GROUP[g].includes(d.cat));
+const pendingOwn = (g) => val('own_' + g);
+function slotReady(g) { const s = S.rv && S.rv[g]; return mineIn(g).length > 0 || !!(s && (s.sel.length || s.own.length)) || pendingOwn(g).length >= 2; }
+const dupTxt = (tb) => tb === 'A casa' ? 'a casa já tem' : `${tb.split(' ')[0]} também leva`;
+function slotHTML(g) {
+  const label = g === 'eat' ? 'Para comer' : 'Para beber', s = S.rv[g], mine = mineIn(g);
+  const opens = [...S.dishes.entries()].filter(([, d]) => !d.by && GROUP[g].includes(d.cat)), defs = g === 'eat' ? EAT_DEF : DRINK_DEF;
+  const chips = opens.map(([id, d]) => `<button type="button" class="chip host" data-act="pick" data-g="${g}" data-v="o:${id}" aria-pressed="${s.sel.includes('o:' + id)}">★ ${esc(d.name)}</button>`).join('')
+    + defs.map(([n], i) => { const tb = takenBy(n); return `<button type="button" class="chip${tb ? ' dup' : ''}" data-act="pick" data-g="${g}" data-v="d:${i}" aria-pressed="${s.sel.includes('d:' + i)}">${esc(n)}${tb ? ` <small>· ${esc(dupTxt(tb))}</small>` : ''}</button>`; }).join('')
+    + s.own.map((o, i) => `<button type="button" class="chip" data-act="ownrm" data-g="${g}" data-i="${i}" aria-pressed="true" title="Remover da lista">✦ ${esc(o.name)} <span class="x">✕</span></button>`).join('')
+    + `<button type="button" class="chip own" data-act="pick" data-g="${g}" data-v="own" aria-pressed="${!!s.ownOpen}">✦ Outra ideia</button>`;
+  const own = s.ownOpen ? `<div class="ownbox"><p class="tt">${g === 'eat' ? 'Seu presente para a mesa' : 'Seu brinde para a união'}</p>
+    <div class="row"><label class="f" style="flex:0 1 170px;margin:0">Tipo<select data-d="ownc_${g}">${OWN_CATS[g].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+    <div class="ownw" style="flex:1 1 220px"><input data-d="own_${g}" placeholder=" " aria-label="${label}: sua ideia" maxlength="80"><span class="ghost in" data-g="${g}">${GH[g][GI % GH[g].length]}</span></div>
+    <button type="button" class="btn sm" data-act="ownadd" data-g="${g}">Adicionar</button></div>
+    <p class="sub" style="margin:8px 0 0">Conte o que você quer trazer para partilhar com todos neste Natal. Pode adicionar mais de uma ideia.</p><p class="warn" id="ow_${g}">${esc(ownWarn(g))}</p></div>` : '';
+  return `<div class="slot"><div class="sl"><i aria-hidden="true">✦</i>${label}</div>${mine.length ? `<p class="okl">Você já vai levar: <b>${mine.map((d) => esc(d.name)).join(', ')}</b> ✓ · quer levar mais algo? Escolha abaixo.</p>` : ''}<div class="chips" role="group" aria-label="${label}">${chips}</div>${own}</div>`;
+}
+
+function rsvpHTML() {
+  const i = S.info;
+  if (!S.canWrite) {
+    const t = `Olá, ${i.hosts}! Confirmo presença no ${i.title}. Somos ___ adultos e ___ crianças. Vou levar para comer: ___ e para beber: ___`;
+    return `<div class="card"><h2>Confirmar presença</h2><p class="sub">${S.loading ? 'Carregando…' : 'Para responder aqui na página, peça a liberação de acesso aos anfitriões. Enquanto isso, responda pelo WhatsApp:'}</p>
+    <a class="btn" href="${wa(t)}" target="_blank" rel="noopener">Responder pelo WhatsApp</a></div>`;
+  }
+  if (!myName()) return '';
+  const g = myG() || {};
+  const sumTxt = g.status === 'no' ? 'Sentiremos sua falta.' : `${plural(+g.adults || 1, 'adulto', 'adultos')}${+g.kids ? ' e ' + plural(+g.kids, 'criança', 'crianças') : ''}`;
+  const mineNames = g.status === 'yes' ? [...mineIn('eat'), ...mineIn('drink')].map((d) => d.name) : [];
+  if (S.renaming) return `<div class="card"><h2>Seu nome</h2><label class="f">Como você quer aparecer?<input data-d="newname" autocomplete="name"></label><div class="row"><button class="btn" data-act="renamesave">Salvar nome</button><button class="btn alt" data-act="renamecancel">Cancelar</button></div></div>`;
+  if (S.closed) return g.status
+    ? `<div class="card"><h2>Sua resposta: ${ST[g.status]}</h2><p class="sub" style="margin:0">${esc(sumTxt)}${mineNames.length ? ' · Você leva: ' + esc(mineNames.join(', ')) : ''}</p><p class="warn">Respostas encerradas em ${esc(fmtClose())}. Para mudar algo, fale com ${esc(i.hosts)}.</p></div>`
+    : `<div class="card"><h2>Respostas encerradas</h2><p class="sub" style="margin:0">O prazo terminou em ${esc(fmtClose())}. Fale com ${esc(i.hosts)} pelo WhatsApp.</p></div>`;
+  if (g.status && !S.editRv) return `<div class="card mine"><div><h2>Sua resposta: ${ST[g.status]}</h2><p class="sub" style="margin:0">${esc(sumTxt)}${mineNames.length ? ' · Você leva: ' + esc(mineNames.join(', ')) : ''}${g.note ? ' · ' + esc(g.note) : ''}</p><button class="lk" data-act="rename">trocar meu nome</button></div><button class="btn alt sm" data-act="editrv">Alterar</button></div>`;
+  S.rv = S.rv || {status:g.status || null, adults:+g.adults || 1, kids:+g.kids || 0};
+  S.rv.eat = S.rv.eat || {sel:[], own:[]}; S.rv.drink = S.rv.drink || {sel:[], own:[]};
+  const v = S.rv, show = v.status === 'yes' || v.status === 'maybe', yes = v.status === 'yes';
+  const stp = (k, l) => `<div class="stp"><span>${l}</span><span class="c"><button data-act="adj" data-k="${k}" data-n="-1" aria-label="Menos ${l}">−</button><b>${v[k]}</b><button data-act="adj" data-k="${k}" data-n="1" aria-label="Mais ${l}">+</button></span></div>`;
+  const miss = yes ? [!slotReady('eat') ? 'algo para comer' : '', !slotReady('drink') ? 'algo para beber' : ''].filter(Boolean) : [];
+  const can = v.status && (!yes || !miss.length);
+  const house = [...S.dishes.values()].filter((d) => d.by === '__house').map((d) => d.name);
+  return `<div class="card"><h2>Você vem, ${esc(myName().split(' ')[0])}?</h2><p class="sub">Responda em um toque. Você pode mudar depois. <button class="lk" data-act="rename">trocar meu nome</button></p>
+  <div class="seg" role="group" aria-label="Presença">${['yes', 'maybe', 'no'].map((k) => `<button data-act="st" data-v="${k}" aria-pressed="${v.status === k}">${ST[k]}</button>`).join('')}</div>
+  ${show ? stp('adults', 'Adultos') + stp('kids', 'Crianças') : ''}
+  ${yes ? `<p class="sub" style="margin:18px 0 0">Nossa mesa é feita de partilha. Você pode escolher mais de um prato ou bebida, ou contar a sua ideia.</p>${house.length ? `<p class="sub" style="margin:6px 0 0">Por conta da casa: <b>${esc(house.join(', '))}</b>.</p>` : ''}${slotHTML('eat')}${slotHTML('drink')}` : ''}
+  <label class="f">Recado para os anfitriões (opcional)<textarea data-d="rvnote" placeholder="Restrição alimentar, horário de chegada…"></textarea></label>
+  ${miss.length ? `<p class="need" id="need">Para confirmar, falta escolher ${miss.join(' e ')}.</p>` : ''}
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="saverv"${can ? '' : ' disabled'}${miss.length ? ' aria-describedby="need"' : ''}>Salvar resposta</button>${g.status ? '<button class="btn alt" data-act="cancelrv">Cancelar</button>' : ''}</div></div>`;
+}
+
+function tabsHTML() {
+  const seen = (() => { try { return +localStorage.getItem('natal_seen') || 0; } catch (e) { return 0; } })();
+  const n = S.host && S.tab !== 'log' ? S.log.filter((e) => e.at > seen && e.by !== S.uid).length : 0;
+  const T = [['quem', 'Quem vem'], ['menu', 'Pratos e bebidas'], ['papo', 'Conversa']].concat(S.host ? [['log', 'Atividade' + (n ? ` (${n})` : '')]] : []);
+  return T.map(([k, l]) => `<button data-act="tab" data-v="${k}" aria-pressed="${S.tab === k}">${l}</button>`).join('');
+}
+function viewLog() {
+  const l = [...S.log].sort((a, b) => b.at - a.at).slice(0, 150), f = (t) => new Date(t).toLocaleString('pt-BR', {timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+  return `<p class="sub">Tudo que os convidados mudam aparece aqui, do mais novo para o mais antigo. Só vocês, anfitriões, veem esta aba.</p>` + (l.length ? l.map((e) => `<div class="gr">${av(e.byName)}<div class="t"><b>${esc(e.byName || 'Alguém')}</b> ${esc(e.text)}<small>${ago(e.at)} · ${f(e.at)}</small></div></div>`).join('') : '<p class="empty">Nenhuma alteração ainda.</p>');
+}
+
+/* ---------- Abas ---------- */
+function gRow(g) {
+  const p = g.status === 'no' ? '' : plural(pplOf(g), 'pessoa', 'pessoas');
+  const rm = S.host && g.id !== S.uid ? (S.cd === 'g:' + g.id ? `<button class="btn red sm" data-act="delok" data-k="g:${g.id}">Confirmar</button>` : `<button class="lk" data-act="del" data-k="g:${g.id}">remover</button>`) : '';
+  return `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b>${g.manual ? ' <span class="tag">via WhatsApp</span>' : ''}<small>${esc(p)}${g.note ? (p ? ' · ' : '') + esc(g.note) : ''}</small></div>${rm}</div>`;
+}
+function evForm() {
+  const F = (k, l, ph) => `<label class="f">${l}<input data-d="ev_${k}" placeholder="${ph || ''}"></label>`;
+  return `<div class="card"><h2>Editar convite</h2><p class="sub">Só os anfitriões veem este painel.</p>
+  ${F('title', 'Título')}${F('hosts', 'Anfitriões')}<div class="row">${F('date', 'Data', 'Ex.: Quinta-feira, 24 de dezembro de 2026')}${F('time', 'Horário', 'Ex.: 20h')}</div>${F('place', 'Local / endereço')}<label class="f">Encerrar as respostas em (data e hora)<input type="datetime-local" data-d="ev_close"></label><p class="sub" style="margin:0">Depois desse horário só vocês conseguem alterar respostas e pratos. Para fechar à meia-noite do dia 18, escolha 19/12 às 00:00.</p>
+  <label class="f">Mensagem de boas-vindas<textarea data-d="ev_note"></textarea></label>
+  <p class="sub" style="margin:14px 0 0">Meta de itens por categoria (opcional)</p><div class="row">${CATS.map((c) => `<label class="f">${c.n}<input type="number" min="0" inputmode="numeric" data-d="ev_n_${c.id}"></label>`).join('')}</div>
+  <div class="row"><button class="btn" data-act="evsave">Salvar convite</button><button class="btn alt" data-act="evtoggle">Fechar</button></div></div>`;
+}
+function viewQuem() {
+  const gs = [...S.guests.entries()].map(([id, g]) => ({id, ...g})).filter((g) => g.status);
+  const grp = (st, t) => { const l = gs.filter((g) => g.status === st).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR')); return l.length ? `<h3 class="gh">${t}<span>${l.length}</span></h3>` + l.map(gRow).join('') : ''; };
+  let host = '';
+  if (S.host) {
+    host = `<div class="row" style="margin-top:22px"><button class="btn alt sm" data-act="evtoggle">${S.editEv ? 'Fechar edição' : 'Editar convite'}</button><button class="btn alt sm" data-act="gtoggle">Registrar resposta recebida por WhatsApp</button></div>`;
+    if (S.editEv) host += evForm();
+    if (S.addG) host += `<div class="card" style="margin-top:12px"><h2>Registrar resposta</h2><p class="sub">Use quando alguém responder pelo WhatsApp e você quiser lançar a resposta aqui: ela entra na contagem e no salão.</p><label class="f">Nome<input data-d="g_name"></label>
+      <div class="row"><label class="f">Resposta<select data-d="g_st"><option value="yes">Vai</option><option value="maybe">Talvez</option><option value="no">Não pode</option></select></label>
+      <label class="f">Adultos<input type="number" min="0" inputmode="numeric" data-d="g_ad"></label><label class="f">Crianças<input type="number" min="0" inputmode="numeric" data-d="g_kd"></label></div>
+      <button class="btn" data-act="gadd">Adicionar</button></div>`;
+  }
+  return `${S.host && closeTs() && Date.now() >= closeTs() ? '<div class="banner">As respostas estão encerradas para os convidados. Vocês ainda podem editar tudo.</div>' : ''}${grp('yes', 'Vão') + grp('maybe', 'Talvez') + grp('no', 'Não podem') || '<p class="empty">Ninguém respondeu ainda. Seja o primeiro!</p>'}${host}`;
+}
+function thread(target) {
+  const l = S.msgs.filter((m) => m.target === target).sort((a, b) => a.at - b.at);
+  const input = S.canWrite && myName() ? `<div class="rep"><input data-d="rep:${target}" placeholder="Escreva uma resposta" aria-label="Resposta"><button class="btn sm" data-act="send" data-t="${target}">Enviar</button></div>` : '<p class="empty">Peça acesso aos anfitriões para participar da conversa.</p>';
+  return `<div class="thread">${l.map((m) => `<div class="msg"><div class="ph">${av(nameOf(m.by, m.byName))}<b>${esc(nameOf(m.by, m.byName))}</b>${m.host ? '<span class="tag">anfitrião</span>' : ''}<span>${ago(m.at)}</span></div><div class="tx">${esc(m.text)}</div></div>`).join('')}${input}</div>`;
+}
+const nMsgs = (t) => S.msgs.filter((m) => m.target === t).length;
+function dishRow(d) {
+  const mine = d.by && d.by === S.uid, canDel = S.host || (mine && !S.closed);
+  const who = d.by === '__house' ? '<span class="tag">por conta da casa</span>' : d.by ? `<span class="who">${av(nameOf(d.by, d.byName))}${esc(nameOf(d.by, d.byName))}</span>` : (S.canWrite && myName() && !S.closed ? `<button class="btn sm" data-act="claim" data-id="${d.id}">Eu levo</button>` : '<span class="tag open">em aberto</span>');
+  const t = 'dish:' + d.id, k = 'd:' + d.id, n = nMsgs(t);
+  const del = canDel ? (S.cd === k ? `<button class="btn red sm" data-act="delok" data-k="${k}">Confirmar</button>` : `<button class="lk" data-act="del" data-k="${k}">remover</button>`) : '';
+  const rel = mine && d.ask && !S.closed ? `<button class="lk" data-act="release" data-id="${d.id}">não vou mais levar</button>` : '';
+  return `<div class="it"><div class="top"><div><b>${esc(d.name)}</b>${d.veg ? '<span class="tag">vegetariano</span>' : ''}${!d.by ? '<span class="tag open">em aberto</span>' : ''}${d.note ? `<small>${esc(d.note)}</small>` : ''}</div>${who}</div>
+  <div class="acts"><button class="lk" data-act="thread" data-t="${t}">${S.open.has(t) ? 'ocultar conversa' : (n ? `conversar (${n})` : 'conversar')}</button>${rel}${del}</div>${S.open.has(t) ? thread(t) : ''}</div>`;
+}
+function viewMenu() {
+  const all = [...S.dishes.entries()].map(([id, d]) => ({id, ...d})), open = all.filter((d) => !d.by).length;
+  const addBtn = S.closed ? '<span class="tag open">pratos encerrados</span>' : S.canWrite && myName() ? `<button class="btn" data-act="addtoggle">${S.addOpen ? 'Fechar' : 'Quero levar algo'}</button>` : `<a class="btn" href="${wa('Olá! Posso levar: ___ (prato ou bebida)')}" target="_blank" rel="noopener">Dizer o que posso levar</a>`;
+  let form = '';
+  if (S.addOpen && S.canWrite) form = `<div class="card" style="margin-top:12px"><h2>${S.host ? 'Adicionar ao cardápio' : 'O que você vai levar?'}</h2>
+    <label class="f">Categoria<select data-d="dcat">${CATS.map((c) => `<option value="${c.id}">${c.n}</option>`).join('')}</select></label>
+    <label class="f">${S.host ? 'Item' : 'Prato ou bebida'}<input data-d="dname" placeholder="Ex.: Farofa, Suco de uva, Pavê…"></label>
+    <label class="f">Detalhes (opcional)<input data-d="dnote" placeholder="Serve ~8 pessoas, sem glúten…"></label>
+    <label class="row" style="gap:8px"><input type="checkbox" data-d="dveg" style="width:auto"> Vegetariano</label>
+    ${S.host ? '<label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" data-d="dhouse" style="width:auto"> Por conta da casa (nós providenciamos)</label><label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" data-d="dask" style="width:auto"> Deixar em aberto para alguém pegar</label>' : ''}
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="adddish">Adicionar</button></div></div>`;
+  const cats = CATS.map((c) => {
+    const l = all.filter((d) => d.cat === c.id).sort((a, b) => (a.by ? 1 : 0) - (b.by ? 1 : 0) || a.at - b.at), got = l.filter((d) => d.by).length, need = +S.info.needs[c.id] || 0;
+    return `<section class="cat" id="cat-${c.id}"><header><h3>${c.n}</h3><span class="n">${need ? `${got} de ${need}` : plural(got, 'item', 'itens')}</span></header>${need ? `<div class="meter"><i style="width:${Math.min(100, got / need * 100)}%"></i></div>` : ''}${l.length ? l.map(dishRow).join('') : '<p class="empty">Nada por aqui ainda.</p>'}</section>`;
+  }).join('');
+  return `<div class="row" style="justify-content:space-between"><p class="sub" style="margin:0">${plural(all.length, 'item', 'itens')} no cardápio${open ? ` · ${open} em aberto` : ''}</p>${addBtn}</div>${form}${cats}`;
+}
+function postHTML(p) {
+  const t = 'post:' + p.id, k = 'p:' + p.id, n = nMsgs(t), likes = [...S.likes.values()].filter((l) => l.post === p.id).length, liked = S.likes.has(p.id + '_' + S.uid);
+  const canDel = S.host || p.by === S.uid, kind = p.ok ? '<span class="kind ok">combinado</span>' : `<span class="kind">${esc(p.kind === 'aviso' ? 'aviso dos anfitriões' : p.kind)}</span>`;
+  const hostActs = S.host ? `<button class="lk" data-act="pin" data-id="${p.id}">${p.pin ? 'desafixar' : 'fixar'}</button><button class="lk" data-act="ok" data-id="${p.id}">${p.ok ? 'reabrir' : 'marcar como combinado'}</button>` : '';
+  const del = canDel ? (S.cd === k ? `<button class="btn red sm" data-act="delok" data-k="${k}">Confirmar</button>` : `<button class="lk" data-act="del" data-k="${k}">apagar</button>`) : '';
+  return `<article class="post${p.pin ? ' pinned' : ''}"><div class="ph">${av(nameOf(p.by, p.byName))}<b>${esc(nameOf(p.by, p.byName))}</b><span>${ago(p.at)}</span>${kind}${p.pin ? '<span class="kind">fixado</span>' : ''}</div>
+  <p class="tx">${esc(p.text)}</p><div class="acts"><button class="lk" data-act="like" data-id="${p.id}" aria-pressed="${liked}">${liked ? '♥' : '♡'} gostei${likes ? ' (' + likes + ')' : ''}</button>
+  <button class="lk" data-act="thread" data-t="${t}">${S.open.has(t) ? 'ocultar respostas' : (n ? `responder (${n})` : 'responder')}</button>${hostActs}${del}</div>${S.open.has(t) ? thread(t) : ''}</article>`;
+}
+function viewPapo() {
+  const kinds = [['ideia', 'Ideia'], ['pergunta', 'Pergunta']].concat(S.host ? [['aviso', 'Aviso']] : []);
+  const comp = S.canWrite && myName() ? `<div class="card"><h2>Compartilhe uma ideia</h2><p class="sub">Cardápio, brincadeiras, horário, decoração, amigo oculto… tudo cabe aqui.</p>
+    <div class="chips" role="group" aria-label="Tipo">${kinds.map(([k, l]) => `<button class="chip" data-act="pk" data-v="${k}" aria-pressed="${S.pk === k}">${l}</button>`).join('')}</div>
+    <textarea data-d="ptext" placeholder="Escreva aqui…" aria-label="Mensagem"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="post">Publicar</button></div></div>`
+    : `<div class="card"><p class="sub" style="margin:0">Para participar da conversa, peça a liberação de acesso aos anfitriões.</p></div>`;
+  const l = [...S.posts.entries()].map(([id, p]) => ({id, ...p})).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.at - a.at);
+  return comp + (l.length ? l.map(postHTML).join('') : '<p class="empty">Ainda não há ideias. Comece a conversa!</p>');
+}
+
+/* ---------- Sala ---------- */
+const VW = 1000, VH = 560, BACK = 270, WALLH = 250, DOOR = {x:10, d:0.36};
+const Wd = (d) => 0.74 + 0.26 * d, XX = (x, d) => 500 + (x - 500) * Wd(d), YY = (d) => BACK + (VH - BACK) * d, WT = (d) => YY(d) - WALLH * Wd(d);
+const SK = ['#f3d3bd','#e5b894','#c98e63','#9a6644','#6a432b'], HR = ['#2b1b14','#5a3825','#c9a26b','#1d1d1d','#8a3b20','#d8d2c8'], OUT = ['#e8c15a','#f7f0e1','#3f9a72','#7fb6e8','#e8a3c4','#d9794a','#b9d36a','#8a7ad6'], PANTS = ['#262022','#34496b','#4a3a2e','#e9ddcb'];
+const hsh = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const cv = $('#scene'), cx = cv.getContext('2d'), box = $('#sceneBox'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let K = 0, T = 0, last = 0, running = false, motion = !reduce; const figs = new Map();
+function size() { const w = box.clientWidth, d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * d); cv.height = Math.round(w * VH / VW * d); K = cv.width / VW; }
+const poly = (pts, fill) => { cx.beginPath(); pts.forEach((q, i) => (i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]))); cx.closePath(); cx.fillStyle = fill; cx.fill(); };
+const lgv = (y0, y1, a, b) => { const g = cx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+const ell = (x, y, rx, ry, c) => { cx.fillStyle = c; cx.beginPath(); cx.ellipse(x, y, rx, ry, 0, 0, 7); cx.fill(); };
+const rr = (x, y, w, h, c, r = 2) => { cx.fillStyle = c; cx.beginPath(); cx.roundRect(x, y, w, h, r); cx.fill(); };
+function star(x, y, r, c) { cx.fillStyle = c; cx.beginPath(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; cx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); cx.quadraticCurveTo(x, y, x + Math.cos(a + Math.PI / 2) * r, y + Math.sin(a + Math.PI / 2) * r); } cx.fill(); }
+const BULB = ['#ff6a5b', '#f3c14b', '#79c9a2', '#fdf0e4'];
+function bulbs(pts, k0) { for (let i = 0; i < pts.length; i++) { const [x, y] = pts[i], on = 0.5 + 0.5 * Math.sin(T * 2.4 + (k0 + i) * 1.7), c = BULB[(k0 + i) % 4]; cx.globalAlpha = 0.28 * on; ell(x, y, 8, 8, c); cx.globalAlpha = 0.6 + 0.4 * on; ell(x, y, 3, 3.6, c); cx.globalAlpha = 1; } }
+function swag(x0, y0, x1, y1, sag, n, k0) { cx.strokeStyle = 'rgba(253,240,228,.3)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(x0, y0); cx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + sag * 2, x1, y1); cx.stroke(); const p = []; for (let k = 1; k < n; k++) { const f = k / n; p.push([x0 + (x1 - x0) * f, y0 + (y1 - y0) * f + sag * 2 * f * (1 - f) * 2 + 3]); } bulbs(p, k0); }
+const PROPS = {
+  long() { rr(-100, -52, 200, 9, '#fdf0e4', 3); rr(-96, -44, 192, 44, '#f1e2cd', 2); cx.fillStyle = 'rgba(0,0,0,.08)'; for (let k = -90; k < 96; k += 24) cx.fillRect(k, -44, 1.5, 44);
+    const fc = ['#c98e4f', '#8a3b20', '#3f7a50', '#e8c15a', '#b2453a', '#a77a3a', '#d9794a']; for (let k = 0; k < 7; k++) { const x = -78 + k * 26; ell(x, -55, 11, 3.2, '#fff'); ell(x, -59, 8, 4.5, fc[k]); }
+    rr(-3, -88, 6, 28, '#fdf0e4'); ell(0, -92 - Math.sin(T * 9) * 0.6, 3, 5.5, '#ffd98a'); },
+  small() { rr(-48, -44, 96, 8, '#fdf0e4', 3); rr(-44, -36, 88, 36, '#f1e2cd', 2); for (let k = 0; k < 4; k++) { ell(-30 + k * 20, -47, 9, 3, '#fff'); ell(-30 + k * 20, -51, 6, 3.6, ['#d9794a', '#c98e4f', '#8a3b20', '#e8c15a'][k]); } rr(-12, -62, 24, 14, '#a8323a', 3); },
+  cake() { rr(-4, -52, 8, 52, '#e9ddcb'); ell(0, -2, 20, 5, '#c9b99f'); ell(0, -52, 46, 8, '#fdf0e4'); rr(-30, -78, 60, 26, '#f7e4cf', 4); rr(-30, -82, 60, 9, '#fdf0e4', 4); ell(-12, -84, 4, 4, '#c4202f'); ell(8, -85, 4, 4, '#c4202f'); ell(0, -80, 3, 3, '#3f7a50'); ell(-70, -4, 0, 0, '#000'); },
+  bar() { rr(-70, -50, 140, 50, '#4a2616', 3); rr(-74, -56, 148, 8, '#7a4a2a', 3); rr(-70, -50, 140, 3, 'rgba(255,255,255,.12)', 0);
+    ['#3f7a50', '#c4202f', '#e8c15a', '#7fb6e8', '#3f7a50'].forEach((c, k) => { rr(-56 + k * 14, -86, 8, 30, c, 2); rr(-54 + k * 14, -96, 4, 10, c, 1); });
+    ell(34, -66, 20, 6, '#e9ddcb'); cx.fillStyle = '#a8323a'; cx.beginPath(); cx.ellipse(34, -62, 20, 12, 0, 0, Math.PI); cx.fill(); ell(34, -66, 20, 5, '#e68a6a'); ell(56, -60, 4, 5, 'rgba(253,240,228,.7)'); },
+  tree(t) { const h = 200; ell(0, 2, 70, 9, 'rgba(0,0,0,.3)'); rr(-9, -22, 18, 22, '#4a2c1a'); const cols = ['#1b4d3a', '#22604a', '#2b7358'];
+    for (let i = 0; i < 3; i++) { const w = 0.34 * h * (1 - i * 0.24), by = -18 - i * 52, ty = by - 78; cx.fillStyle = cols[i]; cx.beginPath(); cx.moveTo(-w, by); cx.quadraticCurveTo(0, by + 9, w, by); cx.lineTo(0, ty); cx.closePath(); cx.fill(); }
+    const lc = ['#ffd98a', '#ff6a5b', '#fff1cf', '#8ec5ff']; for (let i = 0; i < 30; i++) { const hh = hsh('t' + i), yy = 0.06 + ((hh % 80) / 100) * 0.84, w = 0.34 * h * (1 - yy) * 0.8, px = (((hh >> 4) % 200) / 100 - 1) * w, py = -20 - yy * 170, on = 0.45 + 0.55 * Math.abs(Math.sin(T * 2.2 + i * 1.7)), c = lc[i % 4];
+      cx.globalAlpha = 0.22 * on; ell(px, py, 8, 8, c); cx.globalAlpha = 0.65 + 0.35 * on; ell(px, py, 2.4, 2.4, c); } cx.globalAlpha = 1;
+    star(0, -190, 12 + Math.sin(T * 2) * 1.2, '#f3c14b'); [[-52, 24, 18, '#c4202f'], [26, 28, 22, '#f7f0e1'], [54, 20, 15, '#f3c14b']].forEach(([dx, w, g, c]) => { rr(dx, -g + 4, w, g, c, 2); rr(dx + w / 2 - 2, -g + 4, 4, g, 'rgba(0,0,0,.25)', 0); }); }
+};
+function fig(f) {
+  const s = Wd(f.d) * 1.22 * (f.kid ? 0.66 : 1), sw = f.walk ? Math.sin(T * 9 + f.ph) * 5 : 0, bob = f.walk ? Math.abs(Math.sin(T * 9 + f.ph)) * 1.5 : Math.sin(T * 1.5 + f.ph) * 0.6;
+  cx.save(); cx.globalAlpha = f.a; cx.translate(XX(f.x, f.d), YY(f.d)); cx.scale(s, s);
+  ell(0, 0, 11, 3, 'rgba(0,0,0,.32)'); cx.lineCap = 'round'; cx.lineWidth = 4; cx.strokeStyle = f.pants; cx.beginPath(); cx.moveTo(-3, -24 - bob); cx.lineTo(-3 + sw, -1); cx.moveTo(3, -24 - bob); cx.lineTo(3 - sw, -1); cx.stroke();
+  rr(-8, -50 - bob, 16, 28, f.col, 6); cx.strokeStyle = f.col; cx.lineWidth = 3.5; cx.beginPath(); cx.moveTo(-8, -46 - bob); cx.lineTo(-10 - sw * 0.4, -28 - bob); cx.moveTo(8, -46 - bob); cx.lineTo(10 + sw * 0.4, -28 - bob); cx.stroke();
+  const hr = f.kid ? 8.6 : 7; ell(0, -58 - bob, hr, hr, f.skin); cx.fillStyle = f.hair; cx.beginPath(); cx.arc(0, -60 - bob, hr + 0.2, Math.PI, 0); cx.fill();
+  if (f.hat) { cx.fillStyle = '#c4202f'; cx.beginPath(); cx.moveTo(-7, -63 - bob); cx.lineTo(7, -63 - bob); cx.lineTo(4, -78 - bob); cx.closePath(); cx.fill(); rr(-7.5, -64.5 - bob, 15, 3, '#f7f0e1', 1.5); ell(4, -78 - bob, 2.4, 2.4, '#f7f0e1'); }
+  if (f.host) star(0, -90 - bob, 5, '#f3c14b');
+  if (f.me) { const my = -96 - bob - Math.abs(Math.sin(T * 3)) * 3; cx.fillStyle = '#ff6a5b'; cx.beginPath(); cx.moveTo(-5, my - 7); cx.lineTo(5, my - 7); cx.lineTo(0, my); cx.fill(); if (f.nm) { cx.font = '700 13px "Josefin Sans", system-ui'; cx.textAlign = 'center'; cx.fillStyle = '#fdf0e4'; cx.fillText(f.nm, 0, my - 11); } }
+  cx.restore();
+}
+function draw() {
+  if (!K) return; cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, VW, VH);
+  cx.fillStyle = '#2a050b'; cx.fillRect(0, 0, VW, VH);
+  const bl = XX(0, 0), br = XX(1000, 0), wt = WT(0);
+  poly([[bl, wt], [br, wt], [br, BACK], [bl, BACK]], lgv(wt, BACK, '#681424', '#4d0c18'));
+  poly([[bl, wt], [bl, BACK], [0, VH], [0, WT(1)]], '#3b0710'); poly([[br, wt], [br, BACK], [VW, VH], [VW, WT(1)]], '#3f0912');
+  cx.fillStyle = 'rgba(0,0,0,.2)'; cx.fillRect(bl, BACK - 58, br - bl, 58); cx.fillStyle = 'rgba(232,194,122,.45)'; cx.fillRect(bl, BACK - 59, br - bl, 1.5);
+  poly([[bl, BACK], [br, BACK], [VW, VH], [0, VH]], lgv(BACK, VH, '#6c1424', '#531120'));
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 10; c++) if ((r + c) % 2) { const d0 = r / 8, d1 = (r + 1) / 8, x0 = c * 100, x1 = x0 + 100; poly([[XX(x0, d0), YY(d0)], [XX(x1, d0), YY(d0)], [XX(x1, d1), YY(d1)], [XX(x0, d1), YY(d1)]], 'rgba(255,255,255,.03)'); }
+  const seg = (br - bl) / 3; for (let i = 0; i < 3; i++) swag(bl + seg * i, wt + 22, bl + seg * (i + 1), wt + 22, 18, 8, i * 9);
+  const sl = [], sr = []; for (let k = 1; k < 9; k++) { const f = k / 9; sl.push([bl + (0 - bl) * f, wt + 22 + (WT(1) + 26 - wt - 22) * f]); sr.push([br + (VW - br) * f, wt + 22 + (WT(1) + 26 - wt - 22) * f]); }
+  cx.strokeStyle = 'rgba(253,240,228,.25)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(bl, wt + 22); cx.lineTo(0, WT(1) + 26); cx.moveTo(br, wt + 22); cx.lineTo(VW, WT(1) + 26); cx.stroke(); bulbs(sl, 30); bulbs(sr, 40);
+  const d0 = 0.26, d1 = 0.46, dh = (d) => 150 * Wd(d); poly([[XX(0, d0), YY(d0)], [XX(0, d0), YY(d0) - dh(d0)], [XX(0, d1), YY(d1) - dh(d1)], [XX(0, d1), YY(d1)]], 'rgba(255,214,138,.88)');
+  const sel = ZONES.find((z) => z.id === S.sel);
+  if (sel) { cx.setLineDash([7, 6]); cx.strokeStyle = 'rgba(255,106,91,' + (0.75 + 0.25 * Math.sin(T * 3)) + ')'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(XX(sel.x, 0.3), YY(0.3), 100 * Wd(0.3), 30, 0, 0, 7); cx.stroke(); cx.setLineDash([]); }
+  const items = ZONES.map((z) => ({d: 0.1, f: () => { cx.save(); cx.translate(XX(z.x, 0.1), YY(0.1)); const s = Wd(0.1) * 1.1; cx.scale(s, s); PROPS[z.prop](); cx.restore(); }}));
+  items.push({d: 0.1, f: () => { cx.save(); cx.translate(XX(895, 0.1), YY(0.1)); const s = Wd(0.1) * 1.1; cx.scale(s, s); PROPS.tree(); cx.restore(); }});
+  for (const f of figs.values()) items.push({d: f.d, f: () => fig(f)});
+  for (const p of pets) items.push(p.perch
+    ? {d: 0.11, f: () => { cx.save(); cx.translate(XX(p.perch, 0.1), YY(0.1)); const s2 = Wd(0.1) * 1.1; cx.scale(s2, s2); cx.translate(p.px, p.py); cx.scale(p.dir, 1); sagui(p); cx.restore(); }}
+    : {d: p.d, f: () => { cx.save(); cx.translate(XX(p.x, p.d), YY(p.d)); const s2 = Wd(p.d) * 1.2; cx.scale(s2 * p.dir, s2); ell(0, 0, 12, 3, 'rgba(0,0,0,.28)'); (p.k === 'sagui' ? sagui : lagarto)(p); cx.restore(); }});
+  items.sort((a, b) => a.d - b.d).forEach((it) => it.f());
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+}
+function wander(f) { f.tx = 90 + Math.random() * 820; f.td = 0.58 + Math.random() * 0.34; }
+const firstZone = (uid) => { const l = [...S.dishes.values()].filter((d) => d.by === uid && ZMAP[d.cat]).sort((a, b) => a.at - b.at); return l.length ? ZMAP[l[0].cat] : null; };
+function groups() {
+  const out = [];
+  for (const [id, g] of S.guests) { if (g.status !== 'yes' || (id === S.uid && S.rv && S.rv.status)) continue; out.push([id, Math.max(1, +g.adults || 1), +g.kids || 0]); }
+  if (S.uid && S.rv && S.rv.status === 'yes') out.push([S.uid, S.rv.adults, S.rv.kids]);
+  return out;
+}
+function syncFigs() {
+  const want = [['h1', null, {}], ['h2', null, {}]]; let n = 0;
+  for (const [id, a, k] of groups()) {
+    const z = firstZone(id);
+    for (let i = 0; i < a && n < 36; i++, n++) want.push([id + '_a' + i, z, {me:id === S.uid && i === 0}]);
+    for (let i = 0; i < k && n < 36; i++, n++) want.push([id + '_k' + i, z, {kid:1, lead:z ? null : id + '_a0'}]);
+  }
+  const keep = new Set(want.map((q) => q[0])); for (const k of [...figs.keys()]) if (!keep.has(k)) figs.delete(k);
+  const cnt = {};
+  for (const [k, z, o] of want) {
+    const h = hsh(k); let f = figs.get(k);
+    if (!f) { f = {h, x:DOOR.x, d:DOOR.d, a:reduce ? 1 : 0, ph:(h % 100) / 10, col:k === 'h1' ? '#f3c14b' : k === 'h2' ? '#f7f0e1' : OUT[h % OUT.length], skin:SK[(h >> 2) % 5], hair:HR[(h >> 4) % 6], pants:PANTS[h % 4], hat:h % 4 === 0 || k === 'h2', host:k === 'h1' || k === 'h2', kid:!!o.kid, walk:false, pause:0, zone:null}; wander(f); figs.set(k, f); }
+    f.me = !!o.me; f.nm = k === 'h1' ? 'Willian' : k === 'h2' ? 'Camila' : o.me ? myName().split(' ')[0] : ''; f.lead = o.lead || null;
+    if (z) { const zi = ZONES.find((q) => q.id === z), j = (cnt[z] = (cnt[z] || 0) + 1) - 1; f.tx = zi.x - 62 + (j % 5) * 31 + ((h >> 1) % 8 - 4); f.td = 0.3 + 0.11 * Math.floor(j / 5); }
+    else if (f.zone) wander(f);
+    f.zone = z;
+    if (reduce || !motion) { const L = f.lead && figs.get(f.lead); if (L) { f.tx = L.tx + ((h % 2) ? -1 : 1) * (16 + (h % 3) * 6); f.td = L.td; } f.x = f.tx; f.d = f.td; f.walk = false; f.a = 1; }
+  }
+}
+const pets = [
+  {k:'sagui', x:260, d:0.8, tx:620, td:0.86, spd:85, ph:0.4, dir:1, pause:0},
+  {k:'sagui', perch:760, px:34, py:-57, ph:2.1, dir:-1},
+  {k:'sagui', perch:895, px:-40, py:-14, ph:1.3, dir:1},
+  {k:'lagarto', x:470, d:0.7, tx:300, td:0.9, spd:22, ph:0.9, dir:-1, pause:0},
+  {k:'lagarto', x:700, d:0.88, tx:860, td:0.62, spd:18, ph:2.7, dir:1, pause:2}
+];
+function sagui(p) {
+  const w = p.walk ? Math.sin(T * 16 + p.ph) * 3 : 0, sw = Math.sin(T * 2 + p.ph) * 5; cx.save(); cx.scale(1.45, 1.45); cx.lineCap = 'round';
+  cx.lineWidth = 2.8; cx.strokeStyle = '#4d3f34'; cx.beginPath(); cx.moveTo(-6, -9); cx.quadraticCurveTo(-21, -9 + sw * 0.3, -16 + sw, -27); cx.stroke();
+  cx.setLineDash([2.5, 3]); cx.strokeStyle = '#d8cbb8'; cx.beginPath(); cx.moveTo(-6, -9); cx.quadraticCurveTo(-21, -9 + sw * 0.3, -16 + sw, -27); cx.stroke(); cx.setLineDash([]);
+  cx.lineWidth = 2; cx.strokeStyle = '#6b5a4a'; cx.beginPath(); cx.moveTo(-3, -6); cx.lineTo(-3 + w, 0); cx.moveTo(4, -6); cx.lineTo(4 - w, 0); cx.stroke();
+  ell(0, -10, 8, 5, '#9a8570'); ell(3, -9, 4, 3, '#c9b79e'); ell(8, -15, 4.6, 4.4, '#5b4a3d'); ell(9.6, -14, 2.8, 2.6, '#eadbc6'); ell(4.8, -19, 2.1, 3.6, '#f7f0e1'); ell(9, -20, 1.8, 3.2, '#f7f0e1'); ell(10.4, -15.2, 0.8, 0.8, '#111'); cx.restore();
+}
+function lagarto(p) {
+  const wig = Math.sin(T * (p.walk ? 11 : 2) + p.ph) * (p.walk ? 3 : 1), w = p.walk ? Math.sin(T * 11 + p.ph) * 3 : 0; cx.save(); cx.scale(1.3, 1.3); cx.lineCap = 'round';
+  cx.strokeStyle = '#5f8a3e'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-9, -4); cx.quadraticCurveTo(-21, -4 + wig, -31, -4 - wig * 1.5); cx.stroke();
+  cx.lineWidth = 1.8; cx.strokeStyle = '#4f7433'; cx.beginPath(); cx.moveTo(-5, -3); cx.lineTo(-8 + w, 0); cx.moveTo(-5, -3); cx.lineTo(-2 - w, 0); cx.moveTo(6, -3); cx.lineTo(9 - w, 0); cx.moveTo(6, -3); cx.lineTo(3 + w, 0); cx.stroke();
+  ell(0, -5, 11, 4, '#6f9a4a'); ell(-3, -6.6, 2.2, 1.3, '#9cc472'); ell(3, -6.6, 2.2, 1.3, '#9cc472'); ell(11, -5.5, 5, 3.3, '#6f9a4a'); ell(13, -7, 0.9, 0.9, '#111'); cx.restore();
+}
+function step(dt) {
+  for (const f of figs.values()) {
+    f.a = Math.min(1, f.a + dt * 2);
+    const L = f.lead && figs.get(f.lead);
+    if (L) { const dx = L.x + ((f.h % 2) ? -1 : 1) * (16 + (f.h % 3) * 6) - f.x, dd = (L.d + 0.015 - f.d) * 420, dist = Math.hypot(dx, dd); if (dist < 8) { f.walk = false; continue; } const m = Math.min(dist, 80 * dt); f.x += dx / dist * m; f.d += dd / dist * m / 420; f.walk = true; continue; }
+    if (f.pause > 0) { f.pause -= dt; f.walk = false; continue; }
+    const dx = f.tx - f.x, dd = (f.td - f.d) * 420, dist = Math.hypot(dx, dd);
+    if (dist < 3) { f.walk = false; if (!f.zone) { f.pause = 1.5 + Math.random() * 4; wander(f); } continue; }
+    const m = Math.min(dist, 70 * dt); f.x += dx / dist * m; f.d += dd / dist * m / 420; f.walk = true;
+  }
+  for (const p of pets) {
+    if (p.perch) continue; if (p.pause > 0) { p.pause -= dt; p.walk = false; continue; }
+    const dx = p.tx - p.x, dd = (p.td - p.d) * 420, dist = Math.hypot(dx, dd);
+    if (dist < 3) { p.walk = false; p.pause = (p.k === 'lagarto' ? 2 : 0.6) + Math.random() * (p.k === 'lagarto' ? 5 : 2.5); p.tx = 70 + Math.random() * 860; p.td = 0.52 + Math.random() * 0.42; continue; }
+    const m = Math.min(dist, p.spd * dt); p.x += dx / dist * m; p.d += dd / dist * m / 420; p.walk = true; if (Math.abs(dx) > 1) p.dir = Math.sign(dx);
+  }
+}
+function frame(ts) { const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; if (motion) T += dt; syncFigs(); if (motion) step(dt); draw(); if (motion && !document.hidden) requestAnimationFrame(frame); else running = false; }
+function kick() { if (!motion || reduce) { syncFigs(); draw(); return; } if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+document.addEventListener('visibilitychange', kick);
+new ResizeObserver(() => { size(); kick(); draw(); }).observe(box);
+const mb = $('#motion'); if (reduce) { mb.textContent = 'Retomar movimento'; mb.setAttribute('aria-pressed', 'false'); }
+mb.addEventListener('click', () => { motion = !motion; mb.textContent = motion ? 'Pausar movimento' : 'Retomar movimento'; mb.setAttribute('aria-pressed', motion); kick(); draw(); });
+cv.addEventListener('click', (ev) => {
+  const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * VW, y = (ev.clientY - r.top) / r.height * VH;
+  const z = ZONES.find((q) => Math.abs(x - XX(q.x, 0.1)) < 80 && y > YY(0.1) - q.h * 1.2 && y < YY(0.6));
+  S.sel = z && S.sel !== z.id ? z.id : null; render();
+});
+function labelsHTML() {
+  return ZONES.map((z) => {
+    const items = [...S.dishes.values()].filter((d) => z.cats.includes(d.cat)), got = items.filter((d) => d.by).length, need = z.cats.reduce((a, c) => a + (+S.info.needs[c] || 0), 0);
+    return `<button type="button" class="lbl${S.sel === z.id ? ' sel' : ''}" data-act="zone" data-v="${z.id}" style="left:${XX(z.x, 0.1) / VW * 100}%;top:${(YY(0.1) - z.h * 1.1 * Wd(0.1)) / VH * 100}%" aria-label="${z.n}: ${got} itens${need ? ' de ' + need : ''}">${z.short}<span>${need ? got + '/' + need : got}</span></button>`;
+  }).join('');
+}
+function zoneHTML() {
+  const z = ZONES.find((q) => q.id === S.sel); if (!z) return '';
+  const items = [...S.dishes.entries()].map(([id, d]) => ({id, ...d})).filter((d) => z.cats.includes(d.cat)).sort((a, b) => (a.by ? 1 : 0) - (b.by ? 1 : 0) || a.at - b.at);
+  const row = (d) => `<div class="gr">${d.by ? av(nameOf(d.by, d.byName)) : '<span class="av" style="--c:#7a5a1a">?</span>'}<div class="t"><b>${esc(d.name)}</b><small>${d.by === '__house' ? 'por conta da casa' : d.by ? 'levado por ' + esc(nameOf(d.by, d.byName)) : 'ainda em aberto'}</small></div>${!d.by && S.canWrite && myName() && !S.closed ? `<button class="btn sm" data-act="claim" data-id="${d.id}">Eu levo</button>` : ''}</div>`;
+  return `<div class="zp"><h3>${z.n}</h3>${items.length ? items.map(row).join('') : '<p class="empty">Ainda não tem nada aqui. Que tal levar algo?</p>'}<div class="row" style="margin-top:12px">${S.closed ? '' : `<button class="btn sm" data-act="zoneadd" data-v="${z.id}">Quero levar algo aqui</button>`}<button class="btn alt sm" data-act="zoneclose">Fechar</button></div></div>`;
+}
+
+/* ---------- Render ---------- */
+function render() {
+  S.closed = isClosed(); const a = document.activeElement, key = a && a.dataset ? a.dataset.d : null, ss = a && a.selectionStart, se = a && a.selectionEnd;
+  $('#hero').innerHTML = heroHTML();
+  $('#msg').innerHTML = S.err ? `<div class="err" role="alert">${esc(S.err)}</div>` : '';
+  $('#gate').innerHTML = gateHTML();
+  $('#rsvp').innerHTML = rsvpHTML();
+  $('#labels').innerHTML = labelsHTML();
+  $('#zpanel').innerHTML = zoneHTML();
+  $('#tabs').innerHTML = tabsHTML();
+  $('#view').innerHTML = S.loading && !S.guests.size && S.canWrite ? '<p class="empty">Carregando…</p>' : (S.tab === 'quem' ? viewQuem() : S.tab === 'menu' ? viewMenu() : S.tab === 'log' && S.host ? viewLog() : viewPapo());
+  for (const el of document.querySelectorAll('[data-d]')) {
+    const k = el.dataset.d;
+    if (el.type === 'checkbox') el.checked = !!D[k];
+    else if (k in D) el.value = D[k];
+    else if (k === 'dcat') el.value = 'principal';
+  }
+  if (key) { const el = document.querySelector(`[data-d="${CSS.escape(key)}"]`); if (el) { el.focus(); try { el.setSelectionRange(ss, se); } catch (e) {} } }
+  if (S.tab === 'log' && S.host) { try { localStorage.setItem('natal_seen', String(Date.now())); } catch (e) {} }
+  kick();
+}
+setInterval(() => { if (isClosed() !== S.closed) render(); }, 30000);
+if (!reduce) setInterval(() => { GI++; document.querySelectorAll('.ghost').forEach((el) => { const L = GH[el.dataset.g]; el.textContent = L[GI % L.length]; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }); }, 3800);
+
+/* ---------- Ações ---------- */
+async function commitSlot(g) {
+  const s = S.rv[g], names = [], base = {note:'', veg:false, by:S.uid, byName:myName(), ask:false};
+  while (s.sel.length) {
+    const key = s.sel[0];
+    if (key.startsWith('o:')) { const ref = S.db.doc('dishes/' + key.slice(2)), r = await ref.acquire({holder:S.uid, ttlMs:3000}), sn = r.acquired ? await ref.get() : null; if (!sn || !sn.exists || sn.data().by) throw new Error('taken'); await ref.update({by:S.uid, byName:myName()}); names.push(sn.data().name); }
+    else { const L = (g === 'eat' ? EAT_DEF : DRINK_DEF)[+key.slice(2)]; await S.db.collection('dishes').add({...base, cat:L[1], name:L[0], at:Date.now()}); names.push(L[0]); }
+    s.sel.shift();
+  }
+  while (s.own.length) { const o = s.own[0]; await S.db.collection('dishes').add({...base, cat:o.cat, name:o.name, at:Date.now()}); names.push(o.name); s.own.shift(); }
+  return names;
+}
+const actions = {
+  tab: (b) => { S.tab = b.dataset.v; S.cd = null; },
+  st: (b) => { S.rv.status = b.dataset.v; },
+  adj: (b) => { const k = b.dataset.k; S.rv[k] = Math.max(k === 'adults' ? 1 : 0, S.rv[k] + +b.dataset.n); },
+  pick: (b) => { const s = S.rv[b.dataset.g], v = b.dataset.v; if (v === 'own') s.ownOpen = !s.ownOpen; else s.sel = s.sel.includes(v) ? s.sel.filter((x) => x !== v) : s.sel.concat(v); },
+  ownadd: (b) => { const g = b.dataset.g, t = pendingOwn(g); if (t.length < 2) return; S.rv[g].own.push({name:t, cat:D['ownc_' + g] || OWN_CATS[g][0][0]}); delete D['own_' + g]; },
+  ownrm: (b) => { S.rv[b.dataset.g].own.splice(+b.dataset.i, 1); },
+  rename: () => { S.renaming = true; D.newname = myName(); },
+  renamecancel: () => { S.renaming = false; },
+  renamesave: async () => { const v = val('newname'); if (!v) return; const old = myName(), ok = await w(() => S.db.doc('guests/' + S.uid).update({name:v})); if (ok) { S.renaming = false; logAct('trocou o nome (antes: ' + old + ')'); } },
+  editrv: () => { const g = myG() || {}; S.rv = {status:g.status || null, adults:+g.adults || 1, kids:+g.kids || 0, eat:{sel:[], own:[]}, drink:{sel:[], own:[]}}; D.rvnote = g.note || ''; S.editRv = true; },
+  cancelrv: () => { S.editRv = false; S.rv = null; },
+  name: async () => { const v = val('myname'); if (!v) return; const ref = S.db.doc('guests/' + S.uid), g = myG(); await w(() => g ? ref.update({name:v}) : ref.set({name:v, at:Date.now()})); },
+  saverv: async () => {
+    const v = S.rv; if (!v || !v.status) return; const wasG = myG() && myG().status;
+    if (v.status === 'yes') ['eat', 'drink'].forEach((g) => { const t = pendingOwn(g); if (t.length >= 2) { v[g].own.push({name:t, cat:D['ownc_' + g] || OWN_CATS[g][0][0]}); delete D['own_' + g]; } });
+    if (v.status === 'yes' && !(slotReady('eat') && slotReady('drink'))) return;
+    let names = [];
+    const ok = await w(async () => {
+      if (v.status === 'yes') for (const g of ['eat', 'drink']) names = names.concat(await commitSlot(g));
+      if (v.status === 'no') for (const [id, d] of S.dishes) if (d.by === S.uid) await (d.ask ? S.db.doc('dishes/' + id).update({by:null, byName:''}) : S.db.doc('dishes/' + id).delete());
+      await S.db.doc('guests/' + S.uid).set({name:myName(), status:v.status, adults:v.status === 'no' ? 0 : v.adults, kids:v.status === 'no' ? 0 : v.kids, note:val('rvnote'), at:Date.now()});
+    });
+    if (ok) { logAct((wasG ? 'atualizou a resposta: ' : 'respondeu: ') + ST[v.status] + (v.status === 'yes' ? ` (${plural(v.adults, 'adulto', 'adultos')}${v.kids ? ' e ' + plural(v.kids, 'criança', 'crianças') : ''})` : '') + (names.length ? '. Vai levar: ' + names.join(', ') : '')); S.editRv = false; S.rv = null; ['rvnote', 'own_eat', 'own_drink'].forEach((k) => delete D[k]); toast(v.status === 'yes' ? 'Presença confirmada. Até o Natal!' : 'Resposta salva. Obrigado!'); }
+  },
+  zone: (b) => { S.sel = S.sel === b.dataset.v ? null : b.dataset.v; },
+  zoneclose: () => { S.sel = null; },
+  zoneadd: (b) => { const z = ZONES.find((q) => q.id === b.dataset.v); S.tab = 'menu'; S.addOpen = true; D.dcat = z.cats[0]; setTimeout(() => $('#tabs').scrollIntoView({behavior:'smooth'}), 30); },
+  addtoggle: () => { S.addOpen = !S.addOpen; },
+  adddish: async () => { const name = val('dname'); if (!name) return; const house = S.host && !!D.dhouse, ask = S.host && !house && !!D.dask;
+    const ok = await w(() => S.db.collection('dishes').add({cat:D.dcat || 'principal', name, note:val('dnote'), veg:!!D.dveg, by:house ? '__house' : ask ? null : S.uid, byName:house ? 'A casa' : ask ? '' : myName(), ask, at:Date.now()}));
+    if (ok) { ['dname', 'dnote', 'dveg', 'dask', 'dhouse'].forEach((k) => delete D[k]); logAct((house ? 'incluiu por conta da casa: ' : ask ? 'deixou em aberto: ' : 'vai levar: ') + name); toast(house ? 'Anotado: por conta da casa.' : ask ? 'Item deixado em aberto.' : 'Anotado no cardápio!'); } },
+  claim: async (b) => { const ref = S.db.doc('dishes/' + b.dataset.id); let nm = ''; const ok = await w(async () => { const r = await ref.acquire({holder:S.uid, ttlMs:3000}); if (!r.acquired) { toast('Alguém acabou de pegar este item.'); return; } const s = await ref.get(); if (s.exists && !s.data().by) { await ref.update({by:S.uid, byName:myName()}); nm = s.data().name; } else toast('Este item já tem responsável.'); }); if (ok && nm) logAct('vai levar: ' + nm); },
+  release: async (b) => { const d = S.dishes.get(b.dataset.id), ok = await w(() => S.db.doc('dishes/' + b.dataset.id).update({by:null, byName:''})); if (ok && d) logAct('não vai mais levar: ' + d.name); },
+  thread: (b) => { const t = b.dataset.t; S.open.has(t) ? S.open.delete(t) : S.open.add(t); },
+  send: async (b) => { const t = b.dataset.t, v = val('rep:' + t); if (!v) return; const ok = await w(() => S.db.collection('msgs').add({target:t, text:v, by:S.uid, byName:myName(), host:S.host, at:Date.now()})); if (ok) { delete D['rep:' + t]; logAct('comentou: “' + snip(v) + '”'); } },
+  pk: (b) => { S.pk = b.dataset.v; },
+  post: async () => { const v = val('ptext'); if (!v) return; const k = S.pk, ok = await w(() => S.db.collection('posts').add({kind:k, text:v, by:S.uid, byName:myName(), pin:k === 'aviso', ok:false, at:Date.now()})); if (ok) { delete D.ptext; logAct('publicou ' + (k === 'aviso' ? 'um aviso' : k === 'pergunta' ? 'uma pergunta' : 'uma ideia') + ': “' + snip(v) + '”'); } },
+  like: async (b) => { const id = b.dataset.id, ref = S.db.doc('likes/' + id + '_' + S.uid); await w(() => S.likes.has(id + '_' + S.uid) ? ref.delete() : ref.set({post:id, by:S.uid})); },
+  pin: async (b) => { const p = S.posts.get(b.dataset.id); await w(() => S.db.doc('posts/' + b.dataset.id).update({pin:!p.pin})); },
+  ok: async (b) => { const p = S.posts.get(b.dataset.id); await w(() => S.db.doc('posts/' + b.dataset.id).update({ok:!p.ok})); },
+  del: (b) => { S.cd = b.dataset.k; },
+  delok: async (b) => { const [t, id] = b.dataset.k.split(':'); S.cd = null; const col = {g:'guests', d:'dishes', p:'posts'}[t], src = (t === 'g' ? S.guests : t === 'd' ? S.dishes : S.posts).get(id);
+    const ok = await w(async () => { await S.db.doc(col + '/' + id).delete(); const tg = (t === 'd' ? 'dish:' : 'post:') + id; if (t !== 'g') for (const m of S.msgs.filter((x) => x.target === tg)) await S.db.doc('msgs/' + m.id).delete(); });
+    if (ok && src && t !== 'p') logAct(t === 'd' ? 'removeu o item: ' + src.name : 'removeu a resposta de ' + src.name); },
+  evtoggle: () => { S.editEv = !S.editEv; if (S.editEv) { const i = S.info; Object.assign(D, {ev_title:i.title, ev_hosts:i.hosts, ev_date:i.date, ev_time:i.time, ev_place:i.place, ev_close:i.closeAt || '', ev_note:i.note}); CATS.forEach((c) => { D['ev_n_' + c.id] = i.needs[c.id] || ''; }); } },
+  evsave: async () => { const needs = {}; CATS.forEach((c) => { const n = +D['ev_n_' + c.id]; if (n > 0) needs[c.id] = n; });
+    const ok = await w(() => S.db.doc('event/info').set({title:val('ev_title') || DEF.title, hosts:val('ev_hosts') || DEF.hosts, date:val('ev_date') || DEF.date, time:val('ev_time'), place:val('ev_place') || DEF.place, closeAt:val('ev_close'), note:String(D.ev_note || '').trim(), needs})); if (ok) { S.editEv = false; toast('Convite atualizado.'); } },
+  gtoggle: () => { S.addG = !S.addG; },
+  gadd: async () => { const n = val('g_name'); if (!n) return; const st = D.g_st || 'yes', ok = await w(() => S.db.collection('guests').doc('m_' + Date.now().toString(36)).set({name:n, status:st, adults:st === 'no' ? 0 : Math.max(1, +D.g_ad || 1), kids:st === 'no' ? 0 : Math.max(0, +D.g_kd || 0), note:'', manual:true, at:Date.now()})); if (ok) { ['g_name', 'g_ad', 'g_kd'].forEach((k) => delete D[k]); S.addG = false; logAct('registrou a resposta de ' + n + ' (' + ST[st] + ')'); } }
+};
+const LOCAL = ['tab', 'st', 'adj', 'pick', 'editrv', 'cancelrv', 'zone', 'zoneclose', 'zoneadd', 'addtoggle', 'ownadd', 'ownrm', 'rename', 'renamecancel', 'thread', 'pk', 'del', 'evtoggle', 'gtoggle'];
+document.addEventListener('click', async (ev) => {
+  const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const f = actions[b.dataset.act]; if (!f) return;
+  const act = b.dataset.act; if (S.closed && (['saverv', 'editrv', 'adddish', 'claim', 'release', 'addtoggle', 'zoneadd', 'pick', 'adj', 'st', 'ownadd'].includes(act) || ((act === 'del' || act === 'delok') && /^[dg]:/.test(b.dataset.k || '')))) { toast('As respostas foram encerradas em ' + fmtClose() + '.'); return; }
+  if (!LOCAL.includes(b.dataset.act) && !S.db) return;
+  await f(b); render();
+});
+document.addEventListener('input', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k) { D[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; if (k.startsWith('own_')) { const ow = $('#ow_' + k.slice(4)); if (ow) ow.textContent = ownWarn(k.slice(4)); const bt = document.querySelector('[data-act="saverv"]'); if (bt && S.rv) { const ok = S.rv.status && (S.rv.status !== 'yes' || (slotReady('eat') && slotReady('drink'))); bt.disabled = !ok; const nd = $('#need'); if (nd) { const miss = [!slotReady('eat') ? 'algo para comer' : '', !slotReady('drink') ? 'algo para beber' : ''].filter(Boolean); nd.hidden = !miss.length; nd.textContent = 'Para confirmar, falta escolher ' + miss.join(' e ') + '.'; } } } } });
+document.addEventListener('change', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k && ev.target.type === 'checkbox') D[k] = ev.target.checked; });
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Enter' || ev.shiftKey) return; const k = ev.target.dataset && ev.target.dataset.d; if (!k) return;
+  if (k.startsWith('rep:')) { ev.preventDefault(); const b = document.querySelector(`[data-act="send"][data-t="${CSS.escape(k.slice(4))}"]`); if (b) b.click(); }
+  else if (k.startsWith('own_')) { ev.preventDefault(); const b = document.querySelector(`[data-act="ownadd"][data-g="${k.slice(4)}"]`); if (b) b.click(); }
+  else if (k === 'myname') { ev.preventDefault(); const b = document.querySelector('[data-act="name"]'); if (b) b.click(); }
+});
+
+/* ---------- Dados em tempo real ---------- */
+const mapOf = (snap) => { const m = new Map(); snap.docs.forEach((d) => m.set(d.id, d.data())); return m; };
+function listen(name, apply) { S.db.collection(name).onSnapshot((snap) => { apply(snap); S.loading = false; render(); }, () => { S.loading = false; render(); }); }
+size(); render();
+(async () => {
+  const timer = setTimeout(() => { S.loading = false; render(); }, 10000);
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) { clearTimeout(timer); S.loading = false; render(); return; }
+    S.db = db; S.user = user; S.uid = await user.id();
+    S.host = !!((await user.canEdit()) || (await user.isOwner()));
+    S.canWrite = (await user.can('data.write')) !== false && !!S.uid;
+    db.doc('event/info').onSnapshot((s) => { S.info = s.exists ? {...DEF, ...s.data(), needs:(s.data().needs || {})} : {...DEF}; render(); }, () => {});
+    listen('guests', (s) => { S.guests = mapOf(s); clearTimeout(timer); });
+    listen('dishes', (s) => { S.dishes = mapOf(s); });
+    listen('posts', (s) => { S.posts = mapOf(s); });
+    listen('likes', (s) => { S.likes = mapOf(s); });
+    listen('msgs', (s) => { S.msgs = s.docs.map((d) => ({id:d.id, ...d.data()})); });
+    if (S.host) listen('log', (s) => { S.log = s.docs.map((d) => ({id:d.id, ...d.data()})); });
+  } catch (e) { clearTimeout(timer); S.loading = false; render(); }
+})();
+})();
+</script>
+</body>
+</html>
