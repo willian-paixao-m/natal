@@ -1,7 +1,7 @@
 // Faz a página falar com o Firebase usando a mesma interface do banco do Claude.
 (function () {
   var C = window.FIREBASE_CONFIG;
-  if (!C || !C.apiKey || String(C.apiKey).indexOf('COLE') === 0 || !window.firebase) { window.claude = { use: async function () { return null; } }; return; }
+  if (!C || !C.apiKey || String(C.apiKey).indexOf('COLE') === 0 || !window.firebase) { if (!window.claude) window.claude = { use: async function () { return null; } }; return; }
   firebase.initializeApp(C);
   var auth = firebase.auth(), fs = firebase.firestore();
   var hosts = (window.HOST_EMAILS || []).map(function (e) { return String(e).toLowerCase(); });

@@ -34,6 +34,9 @@ h1{font:400 clamp(54px,11vw,92px)/1.02 var(--script);margin:14px 0 2px;transform
 .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font:600 13px/1.4 var(--caps);letter-spacing:.2em;text-transform:uppercase}
 .meta span+span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:18px;border:1px solid var(--accent);transform:rotate(45deg) translateY(-1px)}
 .note{margin:22px auto 0;white-space:pre-line;color:#f3dccd;max-width:54ch}
+.count{margin:14px 0 0;font:700 15px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:14px;font:600 12px var(--caps);letter-spacing:.12em;text-transform:uppercase}
+.acts a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .dl{margin:10px 0 0;font:600 12px var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .going{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font:600 13px var(--caps);letter-spacing:.08em}
 .stack{display:flex}
@@ -201,12 +204,12 @@ const GH = {
 };
 const DEF = {title:'Natal em Família',hosts:'Willian & Camila',date:'Quinta-feira, 24 de dezembro de 2026',time:'15:00',place:'Rua das Graúnas, 285 - Chácaras Bartira',
   note:'🎅✨ Natal é tempo de reunir quem amamos, celebrar a vida e renovar a esperança.\n\nVamos nos encontrar em família para celebrar o nascimento de Jesus, compartilhar alegria e criar mais boas memórias juntos!\n\nContamos com vocês! ❤️\nConfirmem presença e ajudem a montar a nossa mesa: vejam o que cada um pode levar e deem suas ideias.',closeAt:'',needs:{}};
-const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'principal',name:'Massa'},{cat:'alcool',name:'Vinho'},{cat:'alcool',name:'Cervejas'}];
+const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'principal',name:'Massa'},{cat:'alcool',name:'Algumas bebidinhas'}];
 const withHouse = (m) => { HOUSE.forEach((h, i) => { if (![...m.values()].some((d) => d.by === '__house' && nz(d.name) === nz(h.name))) m.set('h_' + i, {...h, by:'__house', byName:'A casa', at:0, note:'', veg:false, ask:false, virtual:true}); }); return m; };
 const ST = {yes:'Vou',maybe:'Talvez',no:'Não posso'};
 const S = {db:null,user:null,uid:null,host:false,canWrite:false,loading:true,tab:'quem',info:{...DEF},
   guests:new Map(),dishes:new Map(),posts:new Map(),msgs:[],likes:new Map(),open:new Set(),
-  log:[],renaming:false,closed:false,rv:null,editRv:false,addOpen:false,editEv:false,addG:false,pk:'ideia',cd:null,err:'',sel:null};
+  log:[],diets:new Map(),renaming:false,closed:false,rv:null,editRv:false,addOpen:false,editEv:false,addG:false,pk:'ideia',cd:null,err:'',sel:null};
 const D = {}; let GI = 0;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -236,6 +239,19 @@ async function w(fn) {
   }
 }
 
+let toastT = 0;
+const toast = (m) => { const t = $('#toast'); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3400); };
+const EV_DATE = '2026-12-24';
+const evStart = () => { const m = String(S.info.time || '15:00').match(/(\d{1,2})\s*[:hH]?\s*(\d{2})?/), hh = String(m ? m[1] : 15).padStart(2, '0'), mm = String(m && m[2] ? m[2] : '00'); return Date.parse(`${EV_DATE}T${hh}:${mm}:00-03:00`); };
+const compact = (t) => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, '');
+function countdown() { const today = new Date().toLocaleDateString('en-CA', {timeZone:'America/Sao_Paulo'}), d = Math.round((Date.parse(EV_DATE) - Date.parse(today)) / 86400000); return d > 1 ? `Faltam ${d} dias` : d === 1 ? 'É amanhã!' : d === 0 ? 'É hoje! 🎄' : 'Feliz Natal! 🎄'; }
+function actsHTML() {
+  const i = S.info, st = evStart(), en = st + 6 * 3600000, det = `Natal em família com ${i.hosts}.`;
+  const g = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(i.title)}&dates=${compact(st)}/${compact(en)}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(i.place)}`;
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Natal em Familia//PT', 'BEGIN:VEVENT', 'UID:natal-2026@willian-paixao-m', 'DTSTAMP:' + compact(Date.now()), 'DTSTART:' + compact(st), 'DTEND:' + compact(en), 'SUMMARY:' + i.title, 'LOCATION:' + i.place.replace(/,/g, '\\,'), 'DESCRIPTION:' + det, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const q = encodeURIComponent(i.place);
+  return `<div class="acts"><a href="${g}" target="_blank" rel="noopener">📅 Google Agenda</a><a href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="natal-em-familia.ics">📅 iPhone / outro</a><a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">🚗 Como chegar</a><a href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Waze</a></div>`;
+}
 const closeTs = () => { const c = S.info.closeAt; if (!c) return null; const t = Date.parse(c + '-03:00'); return isNaN(t) ? null : t; };
 const isClosed = () => { const t = closeTs(); return !!t && Date.now() >= t && !S.host; };
 function fmtClose() { const t = closeTs(); if (!t) return ''; const o = {timeZone:'America/Sao_Paulo'}, p = new Date(t).toLocaleTimeString('pt-BR', {...o, hour:'2-digit', minute:'2-digit'}); if (p === '00:00') return new Date(t - 60000).toLocaleDateString('pt-BR', {...o, day:'numeric', month:'long'}) + ' (meia-noite)'; return new Date(t).toLocaleDateString('pt-BR', {...o, day:'numeric', month:'long'}) + ' às ' + p; }
@@ -253,6 +269,7 @@ function heroHTML() {
   `<p class="kick">${myName() ? esc(myName().split(' ')[0]) + ', você' : 'Você'} está convidado(a) para o</p><h1>${esc(i.title)}</h1>
   <svg class="orn" viewBox="0 0 260 14" aria-hidden="true"><path d="M22 7H112M148 7H238"/><path d="M8 7l8-5M8 7l8 5M252 7l-8-5M252 7l-8 5"/><path d="M130 1.5l5.5 5.5-5.5 5.5-5.5-5.5z"/></svg>
   <div class="meta"><span>${esc(i.date)}</span>${i.time ? `<span>${esc(i.time)}</span>` : ''}<span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.place)}" target="_blank" rel="noopener">📍 ${esc(i.place)} · abrir no mapa</a></span></div>
+  <p class="count">${countdown()}</p>${actsHTML()}
   ${i.note ? `<p class="note">${esc(i.note)}</p>` : ''}${closeTs() ? `<p class="dl">${Date.now() >= closeTs() ? 'Respostas encerradas em ' : 'Responda até '}${esc(fmtClose())}</p>` : ''}
   <div class="going"><div class="stack">${stack}</div><span>${plural(yes, 'pessoa confirmada', 'pessoas confirmadas')}${maybe ? ' · ' + maybe + ' talvez' : ''}</span></div>`;
 }
@@ -310,7 +327,10 @@ function rsvpHTML() {
   <div class="seg" role="group" aria-label="Presença">${['yes', 'maybe', 'no'].map((k) => `<button data-act="st" data-v="${k}" aria-pressed="${v.status === k}">${ST[k]}</button>`).join('')}</div>
   ${show ? stp('adults', 'Adultos') + stp('kids', 'Crianças') : ''}
   ${yes ? `<p class="sub" style="margin:18px 0 0">Nossa mesa é feita de partilha. Você pode escolher mais de um prato ou bebida, ou contar a sua ideia.</p>${house.length ? `<p class="sub" style="margin:6px 0 0">Por conta da casa: <b>${esc(house.join(', '))}</b>.</p>` : ''}${slotHTML('eat')}${slotHTML('drink')}` : ''}
-  <label class="f">Recado para os anfitriões (opcional)<textarea data-d="rvnote" placeholder="Restrição alimentar, horário de chegada…"></textarea></label>
+  ${show ? `<label class="f">Restrição alimentar ou alergia (só os anfitriões veem)<input data-d="rvdiet" placeholder="Ex.: sem glúten, alergia a amendoim"></label>
+  <label class="f">Carona<select data-d="rvride"><option value="">Não preciso de carona</option><option value="need">Preciso de carona</option><option value="offer">Posso dar carona</option></select></label>
+  ${val('rvride') === 'offer' ? '<label class="f">Quantas vagas livres?<input type="number" min="1" max="8" inputmode="numeric" data-d="rvseats"></label>' : ''}` : ''}
+  <label class="f">Recado para os anfitriões (opcional)<textarea data-d="rvnote" placeholder="Horário de chegada, uma ideia, um recado…"></textarea></label>
   ${miss.length ? `<p class="need" id="need">Para confirmar, falta escolher ${miss.join(' e ')}.</p>` : ''}
   <div class="row" style="margin-top:12px"><button class="btn" data-act="saverv"${can ? '' : ' disabled'}${miss.length ? ' aria-describedby="need"' : ''}>Salvar resposta</button>${g.status ? '<button class="btn alt" data-act="cancelrv">Cancelar</button>' : ''}</div></div>`;
 }
@@ -330,7 +350,7 @@ function viewLog() {
 function gRow(g) {
   const p = g.status === 'no' ? '' : plural(pplOf(g), 'pessoa', 'pessoas');
   const rm = S.host && g.id !== S.uid ? (S.cd === 'g:' + g.id ? `<button class="btn red sm" data-act="delok" data-k="g:${g.id}">Confirmar</button>` : `<button class="lk" data-act="del" data-k="g:${g.id}">remover</button>`) : '';
-  return `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b>${g.manual ? ' <span class="tag">via WhatsApp</span>' : ''}<small>${esc(p)}${g.note ? (p ? ' · ' : '') + esc(g.note) : ''}</small></div>${rm}</div>`;
+  return `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b>${g.manual ? ' <span class="tag">via WhatsApp</span>' : ''}<small>${esc(p)}${g.ride === 'offer' ? (p ? ' · ' : '') + '🚗 oferece ' + plural(+g.seats || 1, 'vaga', 'vagas') : g.ride === 'need' ? (p ? ' · ' : '') + '🙋 precisa de carona' : ''}${g.note ? ' · ' + esc(g.note) : ''}</small></div>${rm}</div>`;
 }
 function evForm() {
   const F = (k, l, ph) => `<label class="f">${l}<input data-d="ev_${k}" placeholder="${ph || ''}"></label>`;
@@ -352,7 +372,10 @@ function viewQuem() {
       <label class="f">Adultos<input type="number" min="0" inputmode="numeric" data-d="g_ad"></label><label class="f">Crianças<input type="number" min="0" inputmode="numeric" data-d="g_kd"></label></div>
       <button class="btn" data-act="gadd">Adicionar</button></div>`;
   }
-  return `${S.host && closeTs() && Date.now() >= closeTs() ? '<div class="banner">As respostas estão encerradas para os convidados. Vocês ainda podem editar tudo.</div>' : ''}${grp('yes', 'Vão') + grp('maybe', 'Talvez') + grp('no', 'Não podem') || '<p class="empty">Ninguém respondeu ainda. Seja o primeiro!</p>'}${host}`;
+  const dl = S.host ? [...S.diets.values()].filter((x) => x.text) : [];
+  if (S.host && dl.length) host += `<div class="card" style="margin-top:12px"><h2>Restrições e alergias</h2>${dl.map((x) => `<p class="sub" style="margin:4px 0"><b>${esc(x.name)}</b>: ${esc(x.text)}</p>`).join('')}<p class="sub" style="margin-top:8px">Só vocês, anfitriões, veem esta lista.</p></div>`;
+  const rides = gs.filter((g) => g.status !== 'no' && g.ride), rideHTML = rides.length ? `<h3 class="gh">Caronas<span>${rides.length}</span></h3>` + rides.map((g) => `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b><small>${g.ride === 'offer' ? '🚗 oferece ' + plural(+g.seats || 1, 'vaga', 'vagas') : '🙋 precisa de carona'}</small></div></div>`).join('') : '';
+  return `${S.host && closeTs() && Date.now() >= closeTs() ? '<div class="banner">As respostas estão encerradas para os convidados. Vocês ainda podem editar tudo.</div>' : ''}${grp('yes', 'Vão') + grp('maybe', 'Talvez') + grp('no', 'Não podem') || '<p class="empty">Ninguém respondeu ainda. Seja o primeiro!</p>'}${rideHTML}${host}`;
 }
 function thread(target) {
   const l = S.msgs.filter((m) => m.target === target).sort((a, b) => a.at - b.at);
@@ -444,7 +467,8 @@ function fig(f) {
   const hr = f.kid ? 8.6 : 7; ell(0, -58 - bob, hr, hr, f.skin); cx.fillStyle = f.hair; cx.beginPath(); cx.arc(0, -60 - bob, hr + 0.2, Math.PI, 0); cx.fill();
   if (f.hat) { cx.fillStyle = '#c4202f'; cx.beginPath(); cx.moveTo(-7, -63 - bob); cx.lineTo(7, -63 - bob); cx.lineTo(4, -78 - bob); cx.closePath(); cx.fill(); rr(-7.5, -64.5 - bob, 15, 3, '#f7f0e1', 1.5); ell(4, -78 - bob, 2.4, 2.4, '#f7f0e1'); }
   if (f.host) star(0, -90 - bob, 5, '#f3c14b');
-  if (f.me) { const my = -96 - bob - Math.abs(Math.sin(T * 3)) * 3; cx.fillStyle = '#ff6a5b'; cx.beginPath(); cx.moveTo(-5, my - 7); cx.lineTo(5, my - 7); cx.lineTo(0, my); cx.fill(); if (f.nm) { cx.font = '700 13px "Josefin Sans", system-ui'; cx.textAlign = 'center'; cx.fillStyle = '#fdf0e4'; cx.fillText(f.nm, 0, my - 11); } }
+  if (f.me) { const my = -96 - bob - Math.abs(Math.sin(T * 3)) * 3; cx.fillStyle = '#ff6a5b'; cx.beginPath(); cx.moveTo(-5, my - 7); cx.lineTo(5, my - 7); cx.lineTo(0, my); cx.fill(); }
+  if (f.nm) { cx.font = '700 13px "Josefin Sans", system-ui'; cx.textAlign = 'center'; const tw = cx.measureText(f.nm).width, ly = (f.me ? -120 : f.host ? -108 : -100) - bob; rr(-tw / 2 - 6, ly - 12, tw + 12, 17, 'rgba(58,6,16,.88)', 8); cx.fillStyle = '#fdf0e4'; cx.fillText(f.nm, 0, ly); }
   cx.restore();
 }
 function draw() {
@@ -636,7 +660,7 @@ const actions = {
   rename: () => { S.renaming = true; D.newname = myName(); },
   renamecancel: () => { S.renaming = false; },
   renamesave: async () => { const v = val('newname'); if (!v) return; const old = myName(), ok = await w(() => S.db.doc('guests/' + S.uid).update({name:v})); if (ok) { S.renaming = false; logAct('trocou o nome (antes: ' + old + ')'); } },
-  editrv: () => { const g = myG() || {}; S.rv = {status:g.status || null, adults:+g.adults || 1, kids:+g.kids || 0, eat:{sel:[], own:[]}, drink:{sel:[], own:[]}}; D.rvnote = g.note || ''; S.editRv = true; },
+  editrv: () => { const g = myG() || {}; S.rv = {status:g.status || null, adults:+g.adults || 1, kids:+g.kids || 0, eat:{sel:[], own:[]}, drink:{sel:[], own:[]}}; D.rvnote = g.note || ''; D.rvride = g.ride || ''; D.rvseats = g.seats || ''; D.rvdiet = ((S.diets && S.diets.get(S.uid)) || {}).text || ''; S.editRv = true; },
   cancelrv: () => { S.editRv = false; S.rv = null; },
   name: async () => { const v = val('myname'); if (!v) return; const ref = S.db.doc('guests/' + S.uid), g = myG(); await w(() => g ? ref.update({name:v}) : ref.set({name:v, at:Date.now()})); },
   saverv: async () => {
@@ -647,9 +671,10 @@ const actions = {
     const ok = await w(async () => {
       if (v.status === 'yes') for (const g of ['eat', 'drink']) names = names.concat(await commitSlot(g));
       if (v.status === 'no') for (const [id, d] of S.dishes) if (d.by === S.uid) await (d.ask ? S.db.doc('dishes/' + id).update({by:null, byName:''}) : S.db.doc('dishes/' + id).delete());
-      await S.db.doc('guests/' + S.uid).set({name:myName(), status:v.status, adults:v.status === 'no' ? 0 : v.adults, kids:v.status === 'no' ? 0 : v.kids, note:val('rvnote'), at:Date.now()});
+      await S.db.doc('guests/' + S.uid).set({name:myName(), status:v.status, adults:v.status === 'no' ? 0 : v.adults, kids:v.status === 'no' ? 0 : v.kids, note:val('rvnote'), ride:v.status === 'no' ? '' : val('rvride'), seats:v.status !== 'no' && val('rvride') === 'offer' ? Math.max(1, +val('rvseats') || 1) : 0, at:Date.now()});
+      await S.db.doc('diets/' + S.uid).set({name:myName(), text:v.status === 'no' ? '' : val('rvdiet'), at:Date.now()});
     });
-    if (ok) { logAct((wasG ? 'atualizou a resposta: ' : 'respondeu: ') + ST[v.status] + (v.status === 'yes' ? ` (${plural(v.adults, 'adulto', 'adultos')}${v.kids ? ' e ' + plural(v.kids, 'criança', 'crianças') : ''})` : '') + (names.length ? '. Vai levar: ' + names.join(', ') : '')); S.editRv = false; S.rv = null; ['rvnote', 'own_eat', 'own_drink'].forEach((k) => delete D[k]); toast(v.status === 'yes' ? 'Presença confirmada, ' + myName().split(' ')[0] + '! Até o Natal!' : 'Resposta salva, ' + myName().split(' ')[0] + '. Obrigado!'); }
+    if (ok) { logAct((wasG ? 'atualizou a resposta: ' : 'respondeu: ') + ST[v.status] + (v.status === 'yes' ? ` (${plural(v.adults, 'adulto', 'adultos')}${v.kids ? ' e ' + plural(v.kids, 'criança', 'crianças') : ''})` : '') + (names.length ? '. Vai levar: ' + names.join(', ') : '')); S.editRv = false; S.rv = null; ['rvnote', 'rvdiet', 'rvride', 'rvseats', 'own_eat', 'own_drink'].forEach((k) => delete D[k]); toast(v.status === 'yes' ? 'Presença confirmada, ' + myName().split(' ')[0] + '! Até o Natal!' : 'Resposta salva, ' + myName().split(' ')[0] + '. Obrigado!'); }
   },
   zone: (b) => { S.sel = S.sel === b.dataset.v ? null : b.dataset.v; },
   zoneclose: () => { S.sel = null; },
@@ -685,7 +710,7 @@ document.addEventListener('click', async (ev) => {
   if (!LOCAL.includes(b.dataset.act) && !S.db) return;
   await f(b); render();
 });
-document.addEventListener('input', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k) { D[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; if (k.startsWith('own_')) { const ow = $('#ow_' + k.slice(4)); if (ow) ow.textContent = ownWarn(k.slice(4)); const bt = document.querySelector('[data-act="saverv"]'); if (bt && S.rv) { const ok = S.rv.status && (S.rv.status !== 'yes' || (slotReady('eat') && slotReady('drink'))); bt.disabled = !ok; const nd = $('#need'); if (nd) { const miss = [!slotReady('eat') ? 'algo para comer' : '', !slotReady('drink') ? 'algo para beber' : ''].filter(Boolean); nd.hidden = !miss.length; nd.textContent = 'Para confirmar, falta escolher ' + miss.join(' e ') + '.'; } } } } });
+document.addEventListener('input', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k) { D[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; if (k === 'rvride') { render(); return; } if (k.startsWith('own_')) { const ow = $('#ow_' + k.slice(4)); if (ow) ow.textContent = ownWarn(k.slice(4)); const bt = document.querySelector('[data-act="saverv"]'); if (bt && S.rv) { const ok = S.rv.status && (S.rv.status !== 'yes' || (slotReady('eat') && slotReady('drink'))); bt.disabled = !ok; const nd = $('#need'); if (nd) { const miss = [!slotReady('eat') ? 'algo para comer' : '', !slotReady('drink') ? 'algo para beber' : ''].filter(Boolean); nd.hidden = !miss.length; nd.textContent = 'Para confirmar, falta escolher ' + miss.join(' e ') + '.'; } } } } });
 document.addEventListener('change', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k && ev.target.type === 'checkbox') D[k] = ev.target.checked; });
 document.addEventListener('keydown', (ev) => {
   if (ev.key !== 'Enter' || ev.shiftKey) return; const k = ev.target.dataset && ev.target.dataset.d; if (!k) return;
@@ -713,6 +738,7 @@ size(); render();
     listen('posts', (s) => { S.posts = mapOf(s); });
     listen('likes', (s) => { S.likes = mapOf(s); });
     listen('msgs', (s) => { S.msgs = s.docs.map((d) => ({id:d.id, ...d.data()})); });
+    if (S.host) listen('diets', (s) => { S.diets = mapOf(s); }); else db.doc('diets/' + S.uid).onSnapshot((s) => { S.diets = new Map(); if (s.exists) S.diets.set(S.uid, s.data()); render(); }, () => {});
     if (S.host) listen('log', (s) => { S.log = s.docs.map((d) => ({id:d.id, ...d.data()})); });
   } catch (e) { clearTimeout(timer); S.loading = false; render(); }
 })();
