@@ -90,7 +90,7 @@ textarea{resize:vertical;min-height:70px}
 @media(max-width:600px){.lbl{font-size:9px;padding:3px 7px 2px;letter-spacing:.08em}.lbl span{margin-left:4px}}
 </style>
 <div class="wrap"><section class="card room" aria-label="A mesa do nosso Natal">
-  <div class="hint"><span>Toque numa mesa para ver o que já vai ter</span><button type="button" id="music" aria-pressed="false">🎵 Tocar música de Natal</button><button type="button" id="motion" aria-pressed="true">Pausar movimento</button></div>
+  <div class="hint"><span>Toque numa mesa para ver o que já vai ter</span><button type="button" id="music" aria-pressed="false">🎵 Tocar música</button><button type="button" id="motion" aria-pressed="true">Pausar movimento</button></div>
   <div class="scene" id="sceneBox"><canvas id="scene" role="img" aria-label="Sala de Natal com mesa de entradas, mesa principal, doces, bar e árvore. Os convidados confirmados caminham pela sala e ficam perto da mesa do que vão levar."></canvas><div id="labels"></div></div>
   <p class="petnote">Nossos saguis, lagartos e um saruê moram aqui e circulam pela casa. Quem tiver receio de bicho, pode avisar no mural.</p>
   <div id="zpanel"></div>
@@ -231,7 +231,7 @@ async function w(fn) {
   try { await fn(); if (S.err) { S.err = ''; render(); } return true; }
   catch (e) {
     if (e && e.message === 'taken') { S.err = 'Esse item acabou de ser pego por outra pessoa. Escolha outra opção.'; if (S.rv) for (const g of ['eat', 'drink']) if (S.rv[g]) S.rv[g].sel = S.rv[g].sel.filter((x) => !x.startsWith('o:')); }
-    else S.err = 'Não consegui salvar agora. Tente novamente em instantes.';
+    else S.err = 'Não consegui salvar agora. Tente novamente em instantes.' + (e && e.code ? ' (' + e.code + ')' : '');
     render(); return false;
   }
 }
@@ -298,7 +298,7 @@ function rsvpHTML() {
   if (S.closed) return g.status
     ? `<div class="card"><h2>Sua resposta: ${ST[g.status]}</h2><p class="sub" style="margin:0">${esc(sumTxt)}${mineNames.length ? ' · Você leva: ' + esc(mineNames.join(', ')) : ''}</p><p class="warn">Respostas encerradas em ${esc(fmtClose())}. Para mudar algo, fale com ${esc(i.hosts)}.</p></div>`
     : `<div class="card"><h2>Respostas encerradas</h2><p class="sub" style="margin:0">O prazo terminou em ${esc(fmtClose())}. Fale com ${esc(i.hosts)} pelo WhatsApp.</p></div>`;
-  if (g.status && !S.editRv) return `<div class="card mine"><div><h2>Sua resposta: ${ST[g.status]}</h2><p class="sub" style="margin:0">${esc(sumTxt)}${mineNames.length ? ' · Você leva: ' + esc(mineNames.join(', ')) : ''}${g.note ? ' · ' + esc(g.note) : ''}</p><button class="lk" data-act="rename">trocar meu nome</button></div><button class="btn alt sm" data-act="editrv">Alterar</button></div>`;
+  if (g.status && !S.editRv) return `<div class="card mine"><div><h2>${esc(myName().split(' ')[0])}, sua resposta: ${ST[g.status]}</h2><p class="sub" style="margin:0">${esc(sumTxt)}${mineNames.length ? ' · Você leva: ' + esc(mineNames.join(', ')) : ''}${g.note ? ' · ' + esc(g.note) : ''}</p><button class="lk" data-act="rename">trocar meu nome</button></div><button class="btn alt sm" data-act="editrv">Alterar</button></div>`;
   S.rv = S.rv || {status:g.status || null, adults:+g.adults || 1, kids:+g.kids || 0};
   S.rv.eat = S.rv.eat || {sel:[], own:[]}; S.rv.drink = S.rv.drink || {sel:[], own:[]};
   const v = S.rv, show = v.status === 'yes' || v.status === 'maybe', yes = v.status === 'yes';
@@ -483,7 +483,7 @@ function syncFigs() {
   const want = [['h1', null, {}], ['h2', null, {}]]; let n = 0;
   for (const [id, a, k] of groups()) {
     const z = firstZone(id);
-    for (let i = 0; i < a && n < 36; i++, n++) want.push([id + '_a' + i, z, {me:id === S.uid && i === 0}]);
+    for (let i = 0; i < a && n < 36; i++, n++) want.push([id + '_a' + i, z, {me:id === S.uid && i === 0, nm:i === 0 ? String((id === S.uid ? myName() : (S.guests.get(id) || {}).name) || '').split(' ')[0] : ''}]);
     for (let i = 0; i < k && n < 36; i++, n++) want.push([id + '_k' + i, z, {kid:1, lead:z ? null : id + '_a0'}]);
   }
   const keep = new Set(want.map((q) => q[0])); for (const k of [...figs.keys()]) if (!keep.has(k)) figs.delete(k);
@@ -491,7 +491,7 @@ function syncFigs() {
   for (const [k, z, o] of want) {
     const h = hsh(k); let f = figs.get(k);
     if (!f) { f = {h, x:DOOR.x, d:DOOR.d, a:reduce ? 1 : 0, ph:(h % 100) / 10, col:k === 'h1' ? '#f3c14b' : k === 'h2' ? '#f7f0e1' : OUT[h % OUT.length], skin:SK[(h >> 2) % 5], hair:HR[(h >> 4) % 6], pants:PANTS[h % 4], hat:h % 4 === 0 || k === 'h2', host:k === 'h1' || k === 'h2', kid:!!o.kid, walk:false, pause:0, zone:null}; wander(f); figs.set(k, f); }
-    f.me = !!o.me; f.nm = k === 'h1' ? 'Willian' : k === 'h2' ? 'Camila' : o.me ? myName().split(' ')[0] : ''; f.lead = o.lead || null;
+    f.me = !!o.me; f.nm = k === 'h1' ? 'Willian' : k === 'h2' ? 'Camila' : (o.nm || ''); f.lead = o.lead || null;
     if (z) { const zi = ZONES.find((q) => q.id === z), j = (cnt[z] = (cnt[z] || 0) + 1) - 1; f.tx = zi.x - 62 + (j % 5) * 31 + ((h >> 1) % 8 - 4); f.td = 0.3 + 0.11 * Math.floor(j / 5); }
     else if (f.zone) wander(f);
     f.zone = z;
@@ -555,9 +555,22 @@ const mus = (() => {
   let ac = null, on = false, tm = null, vol = null;
   const play = (f, t, d) => { const o = ac.createOscillator(), g = ac.createGain(), o2 = ac.createOscillator(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d * 0.95 + 0.25); o.connect(g); o2.connect(g); g.connect(vol); o.start(t); o2.start(t); o.stop(t + d + 0.4); o2.stop(t + d + 0.4); };
   const loop = (i) => { if (!on) return; const song = i % 2 ? WW : JB, beat = 0.34; let t = ac.currentTime + 0.1; for (const [n, b] of song) { play(N[n], t, b * beat); t += b * beat; } tm = setTimeout(() => loop(i + 1), (t - ac.currentTime) * 1000 + 900); };
-  return { toggle() { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; ac = new A(); vol = ac.createGain(); vol.gain.value = 0.16; vol.connect(ac.destination); } on = !on; if (on) { ac.resume(); loop(0); } else { clearTimeout(tm); const old = ac; ac = null; old.close(); } return on; } };
+  const open = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; ac = new A(); vol = ac.createGain(); vol.gain.value = 0.16; vol.connect(ac.destination); } return true; };
+  return {
+    get on() { return on; },
+    start() { if (on || !open()) return false; on = true; ac.resume(); loop(0); return true; },
+    stop() { if (!on) return; on = false; clearTimeout(tm); const old = ac; ac = null; old.close(); },
+    ready() { return !!ac && ac.state === 'running'; },
+    probe() { if (!open()) return false; const ok = ac.state === 'running'; if (!ok && !on) { ac.close(); ac = null; } return ok; }
+  };
 })();
-const mu = $('#music'); mu.addEventListener('click', () => { const on = mus.toggle(); mu.textContent = on ? '🔇 Parar música' : '🎵 Tocar música de Natal'; mu.setAttribute('aria-pressed', !!on); });
+const mu = $('#music'); let muted = false;
+const showMu = () => { mu.textContent = mus.on ? '🔇 Mutar música' : '🎵 Tocar música'; mu.setAttribute('aria-pressed', mus.on); };
+mu.addEventListener('click', () => { if (mus.on) { muted = true; mus.stop(); } else { muted = false; mus.start(); } showMu(); });
+const firstGesture = () => { if (!muted && !mus.on) { mus.start(); showMu(); } ['pointerdown', 'keydown', 'touchstart'].forEach((e) => removeEventListener(e, firstGesture, true)); };
+if (!muted && mus.probe()) { mus.start(); }
+['pointerdown', 'keydown', 'touchstart'].forEach((e) => addEventListener(e, firstGesture, true));
+showMu();
 mb.addEventListener('click', () => { motion = !motion; mb.textContent = motion ? 'Pausar movimento' : 'Retomar movimento'; mb.setAttribute('aria-pressed', motion); kick(); draw(); });
 cv.addEventListener('click', (ev) => {
   const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * VW, y = (ev.clientY - r.top) / r.height * VH;
@@ -636,7 +649,7 @@ const actions = {
       if (v.status === 'no') for (const [id, d] of S.dishes) if (d.by === S.uid) await (d.ask ? S.db.doc('dishes/' + id).update({by:null, byName:''}) : S.db.doc('dishes/' + id).delete());
       await S.db.doc('guests/' + S.uid).set({name:myName(), status:v.status, adults:v.status === 'no' ? 0 : v.adults, kids:v.status === 'no' ? 0 : v.kids, note:val('rvnote'), at:Date.now()});
     });
-    if (ok) { logAct((wasG ? 'atualizou a resposta: ' : 'respondeu: ') + ST[v.status] + (v.status === 'yes' ? ` (${plural(v.adults, 'adulto', 'adultos')}${v.kids ? ' e ' + plural(v.kids, 'criança', 'crianças') : ''})` : '') + (names.length ? '. Vai levar: ' + names.join(', ') : '')); S.editRv = false; S.rv = null; ['rvnote', 'own_eat', 'own_drink'].forEach((k) => delete D[k]); toast(v.status === 'yes' ? 'Presença confirmada. Até o Natal!' : 'Resposta salva. Obrigado!'); }
+    if (ok) { logAct((wasG ? 'atualizou a resposta: ' : 'respondeu: ') + ST[v.status] + (v.status === 'yes' ? ` (${plural(v.adults, 'adulto', 'adultos')}${v.kids ? ' e ' + plural(v.kids, 'criança', 'crianças') : ''})` : '') + (names.length ? '. Vai levar: ' + names.join(', ') : '')); S.editRv = false; S.rv = null; ['rvnote', 'own_eat', 'own_drink'].forEach((k) => delete D[k]); toast(v.status === 'yes' ? 'Presença confirmada, ' + myName().split(' ')[0] + '! Até o Natal!' : 'Resposta salva, ' + myName().split(' ')[0] + '. Obrigado!'); }
   },
   zone: (b) => { S.sel = S.sel === b.dataset.v ? null : b.dataset.v; },
   zoneclose: () => { S.sel = null; },
