@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Natal em Família</title>
 <meta name="claude:search" content="Convite de Natal em família com moldura vermelha e dourada, uma sala ilustrada com mesas, bar e árvore onde os convidados confirmados circulam, confirmação de presença, escolha de prato e bebida para levar e um mural de conversa entre anfitriões e convidados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Natal em Família · 24/12">
+<meta property="og:description" content="Willian &amp; Camila convidam você. Abra a carta e confirme sua presença.">
+<meta property="og:url" content="https://willian-paixao-m.github.io/natal/">
+<meta property="og:image" content="https://willian-paixao-m.github.io/natal/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Willian &amp; Camila convidam você para o Natal em família, 24/12/2026. Abra a carta e confirme sua presença.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Ms+Madi&display=swap" rel="stylesheet">
 <style>
@@ -174,6 +184,54 @@ textarea{resize:vertical;min-height:70px}
 .okl{margin:8px 0 0;color:var(--pine)}
 .need{margin:14px 0 0;font-size:13px;color:var(--gold)}
 </style>
+<style>
+#env{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center;background:var(--grain),radial-gradient(90% 60% at 50% 20%,#8a1f33,transparent 65%),#3a0610;transition:opacity .9s ease,visibility .9s}
+#env.gone{opacity:0;visibility:hidden;pointer-events:none}
+#env .sn{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+#env .ek{margin:0;font:700 12px/1 var(--caps);letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+#env .et{margin:0;font:400 clamp(40px,10vw,64px)/1.05 var(--script);transform:rotate(-2deg)}
+#env .eh{margin:0;color:var(--mute);font-size:14px}
+.ev{position:relative;width:min(320px,80vw);aspect-ratio:3/2;cursor:pointer;border:0;background:none;padding:0;perspective:900px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ev .back,.ev .front{position:absolute;inset:0;border-radius:6px}
+.ev .back{background:#a8283b;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.ev .card2{position:absolute;left:7%;right:7%;top:8%;height:84%;background:#fdf0e4;color:#5a0e1a;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform 1s ease .55s;z-index:1}
+.ev .card2 b{font:400 34px/1 var(--script)}.ev .card2 small{font:700 10px var(--caps);letter-spacing:.2em;text-transform:uppercase}
+.ev .front{z-index:2;background:linear-gradient(160deg,#c23a4d,#8f1f31);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -1px 0 rgba(255,255,255,.12))}
+.ev .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#d24a5c,#a8283b);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:3;border-radius:6px 6px 0 0}
+.ev .seal{position:absolute;left:50%;top:52%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,#f2d48f,#c9993f 60%,#8a6420);display:grid;place-items:center;color:#5a0e1a;font:700 22px var(--caps);box-shadow:0 3px 8px rgba(0,0,0,.4);transition:opacity .3s}
+.ev.open .flap{transform:rotateX(180deg);z-index:0}
+.ev.open .seal{opacity:0}
+.ev.open .card2{transform:translateY(-62%) scale(1.06);z-index:5}
+.ebtn{font:700 12px var(--caps);letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;padding:12px 26px;cursor:pointer}
+.eskip{background:none;border:0;color:var(--mute);font-size:12px;text-decoration:underline;cursor:pointer}
+body.envon{overflow:hidden}
+</style>
+<div id="env" role="dialog" aria-label="Convite de Natal">
+  <p class="ek">Chegou uma carta</p>
+  <h2 class="et" id="envTo">Natal em Família</h2>
+  <button class="ev" id="envBtn" type="button" aria-label="Abrir o convite"><span class="back"></span><span class="card2"><small>Você está</small><b>convidado(a)</b><small>24 · 12 · 2026</small></span><span class="front"></span><span class="flap"></span><span class="seal">✦</span></button>
+  <p class="eh" id="envHint">Toque no envelope para abrir</p>
+  <button class="eskip" id="envSkip" type="button">pular</button>
+</div>
+<script>
+(function(){
+  var env=document.getElementById('env'); if(!env) return;
+  var q=''; try{q=(new URLSearchParams(location.search).get('para')||'').replace(/[<>]/g,'').trim().slice(0,40);}catch(e){}
+  window.PARA=q;
+  var seen=false; try{seen=sessionStorage.getItem('natal_env')==='1' && !/[?&]envelope/.test(location.search);}catch(e){}
+  if(seen){ env.className='gone'; env.style.display='none'; return; }
+  document.body.classList.add('envon');
+  if(q){ document.getElementById('envTo').textContent=q+', chegou uma carta para você'; document.querySelector('#env .ek').textContent='Do Papai Noel'; document.getElementById('envTo').style.fontSize='clamp(30px,8vw,48px)'; }
+  else { document.querySelector('#env .ek').textContent='Do Papai Noel'; document.getElementById('envTo').textContent='Uma carta para você'; }
+  for(var i=0;i<26;i++){var d=document.createElement('i');d.className='sn';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(6+Math.random()*7)+'s';d.style.animationDelay=(-Math.random()*10)+'s';d.style.width=d.style.height=(3+Math.random()*4)+'px';env.appendChild(d);}
+  var done=false;
+  function close(){ if(done) return; done=true; try{sessionStorage.setItem('natal_env','1');}catch(e){} env.classList.add('gone'); document.body.classList.remove('envon'); setTimeout(function(){env.style.display='none';},1000); }
+  document.getElementById('envBtn').addEventListener('click',function(){ if(done||this.classList.contains('open')) return; this.classList.add('open'); document.getElementById('envHint').textContent='Boas festas! 🎄'; setTimeout(close,1900); });
+  document.getElementById('envSkip').addEventListener('click',close);
+})();
+</script>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -210,7 +268,7 @@ const ST = {yes:'Vou',maybe:'Talvez',no:'Não posso'};
 const S = {db:null,user:null,uid:null,host:false,canWrite:false,loading:true,tab:'quem',info:{...DEF},
   guests:new Map(),dishes:new Map(),posts:new Map(),msgs:[],likes:new Map(),open:new Set(),
   log:[],diets:new Map(),renaming:false,closed:false,rv:null,editRv:false,addOpen:false,editEv:false,addG:false,pk:'ideia',cd:null,err:'',sel:null};
-const D = {}; let GI = 0;
+const D = {}; let GI = 0; if (window.PARA) D.myname = window.PARA;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAL = ['#b0483f','#2f8a68','#b88a2c','#4b6fb0','#9a5a9a','#3d8a90','#a8683b','#6b8a3a'];
@@ -219,6 +277,7 @@ const av = (n) => `<span class="av" style="--c:${hue(n)}" aria-hidden="true">${e
 const rtf = new Intl.RelativeTimeFormat('pt-BR', {numeric:'auto'});
 const ago = (t) => { const s = (t - Date.now()) / 1000, a = Math.abs(s); if (a < 60) return 'agora'; if (a < 3600) return rtf.format(Math.round(s / 60), 'minute'); if (a < 86400) return rtf.format(Math.round(s / 3600), 'hour'); return rtf.format(Math.round(s / 86400), 'day'); };
 const myG = () => S.guests.get(S.uid) || null;
+const linkFor = (n) => { const b = location.origin + location.pathname, t = String(n || '').trim(); return t ? b + '?para=' + encodeURIComponent(t) : b; };
 const myName = () => (myG() && myG().name) || '';
 const nameOf = (uid, fb) => (S.guests.get(uid) && S.guests.get(uid).name) || fb || 'Alguém';
 const pplOf = (g) => (g.status === 'yes' || g.status === 'maybe') ? (+g.adults || 1) + (+g.kids || 0) : 0;
@@ -358,6 +417,7 @@ function evForm() {
   ${F('title', 'Título')}${F('hosts', 'Anfitriões')}<div class="row">${F('date', 'Data', 'Ex.: Quinta-feira, 24 de dezembro de 2026')}${F('time', 'Horário', 'Ex.: 20h')}</div>${F('place', 'Local / endereço')}<label class="f">Encerrar as respostas em (data e hora)<input type="datetime-local" data-d="ev_close"></label><p class="sub" style="margin:0">Depois desse horário só vocês conseguem alterar respostas e pratos. Para fechar à meia-noite do dia 18, escolha 19/12 às 00:00.</p>
   <label class="f">Mensagem de boas-vindas<textarea data-d="ev_note"></textarea></label>
   <p class="sub" style="margin:14px 0 0">Meta de itens por categoria (opcional)</p><div class="row">${CATS.map((c) => `<label class="f">${c.n}<input type="number" min="0" inputmode="numeric" data-d="ev_n_${c.id}"></label>`).join('')}</div>
+  <div class="card" style="margin:10px 0"><h3 style="margin:0 0 6px;font-size:15px">Link com o nome da pessoa</h3><p class="sub" style="margin:0 0 8px">Digite o nome e copie o link. A carta abre já dizendo o nome dela.</p><label class="f">Nome<input data-d="lk_name" placeholder="Ex.: Tia Rose"></label><p class="sub" id="lkshow" style="word-break:break-all;margin:8px 0">${esc(linkFor(D.lk_name))}</p><button class="btn alt sm" type="button" data-act="lkcopy">Copiar link</button></div>
   <div class="row"><button class="btn" data-act="evsave">Salvar convite</button><button class="btn alt" data-act="evtoggle">Fechar</button></div></div>`;
 }
 function viewQuem() {
@@ -696,6 +756,7 @@ const actions = {
   delok: async (b) => { const [t, id] = b.dataset.k.split(':'); S.cd = null; const col = {g:'guests', d:'dishes', p:'posts'}[t], src = (t === 'g' ? S.guests : t === 'd' ? S.dishes : S.posts).get(id);
     const ok = await w(async () => { await S.db.doc(col + '/' + id).delete(); if (t === 'g') { for (const [did, d] of S.dishes) if (d.by === id && !d.virtual) await (d.ask ? S.db.doc('dishes/' + did).update({by:null, byName:''}) : S.db.doc('dishes/' + did).delete()); try { await S.db.doc('diets/' + id).delete(); } catch (e) {} } const tg = (t === 'd' ? 'dish:' : 'post:') + id; if (t !== 'g') for (const m of S.msgs.filter((x) => x.target === tg)) await S.db.doc('msgs/' + m.id).delete(); });
     if (ok && src && t !== 'p') logAct(t === 'd' ? 'removeu o item: ' + src.name : 'removeu a resposta de ' + src.name); },
+  lkcopy: async () => { const u = linkFor(D.lk_name); try { await navigator.clipboard.writeText(u); toast('Link copiado.'); } catch (e) { toast('Segure o texto do link para copiar.'); } },
   evtoggle: () => { S.editEv = !S.editEv; if (S.editEv) { const i = S.info; Object.assign(D, {ev_title:i.title, ev_hosts:i.hosts, ev_date:i.date, ev_time:i.time, ev_place:i.place, ev_close:i.closeAt || '', ev_note:i.note}); CATS.forEach((c) => { D['ev_n_' + c.id] = i.needs[c.id] || ''; }); } },
   evsave: async () => { const needs = {}; CATS.forEach((c) => { const n = +D['ev_n_' + c.id]; if (n > 0) needs[c.id] = n; });
     const ok = await w(() => S.db.doc('event/info').set({title:val('ev_title') || DEF.title, hosts:val('ev_hosts') || DEF.hosts, date:val('ev_date') || DEF.date, time:val('ev_time'), place:val('ev_place') || DEF.place, closeAt:val('ev_close'), note:String(D.ev_note || '').trim(), needs})); if (ok) { S.editEv = false; toast('Convite atualizado.'); } },
@@ -710,7 +771,7 @@ document.addEventListener('click', async (ev) => {
   if (!LOCAL.includes(b.dataset.act) && !S.db) return;
   await f(b); render();
 });
-document.addEventListener('input', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k) { D[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; if (k === 'rvride') { render(); return; } if (k.startsWith('own_')) { const ow = $('#ow_' + k.slice(4)); if (ow) ow.textContent = ownWarn(k.slice(4)); const bt = document.querySelector('[data-act="saverv"]'); if (bt && S.rv) { const ok = S.rv.status && (S.rv.status !== 'yes' || (slotReady('eat') && slotReady('drink'))); bt.disabled = !ok; const nd = $('#need'); if (nd) { const miss = [!slotReady('eat') ? 'algo para comer' : '', !slotReady('drink') ? 'algo para beber' : ''].filter(Boolean); nd.hidden = !miss.length; nd.textContent = 'Para confirmar, falta escolher ' + miss.join(' e ') + '.'; } } } } });
+document.addEventListener('input', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k) { D[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; if (k === 'rvride') { render(); return; } if (k === 'lk_name') { const e = $('#lkshow'); if (e) e.textContent = linkFor(D.lk_name); } if (k.startsWith('own_')) { const ow = $('#ow_' + k.slice(4)); if (ow) ow.textContent = ownWarn(k.slice(4)); const bt = document.querySelector('[data-act="saverv"]'); if (bt && S.rv) { const ok = S.rv.status && (S.rv.status !== 'yes' || (slotReady('eat') && slotReady('drink'))); bt.disabled = !ok; const nd = $('#need'); if (nd) { const miss = [!slotReady('eat') ? 'algo para comer' : '', !slotReady('drink') ? 'algo para beber' : ''].filter(Boolean); nd.hidden = !miss.length; nd.textContent = 'Para confirmar, falta escolher ' + miss.join(' e ') + '.'; } } } } });
 document.addEventListener('change', (ev) => { const k = ev.target.dataset && ev.target.dataset.d; if (k && ev.target.type === 'checkbox') D[k] = ev.target.checked; });
 document.addEventListener('keydown', (ev) => {
   if (ev.key !== 'Enter' || ev.shiftKey) return; const k = ev.target.dataset && ev.target.dataset.d; if (!k) return;
