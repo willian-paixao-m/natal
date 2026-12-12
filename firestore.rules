@@ -39,7 +39,8 @@ service cloud.firestore {
     }
     match /diets/{id} {
       allow read: if host() || (signed() && id == request.auth.uid);
-      allow create, update, delete: if signed() && id == request.auth.uid;
+      allow create, update: if signed() && id == request.auth.uid;
+      allow delete: if host() || (signed() && id == request.auth.uid);
     }
     match /log/{id} {
       allow read: if host();

@@ -694,7 +694,7 @@ const actions = {
   ok: async (b) => { const p = S.posts.get(b.dataset.id); await w(() => S.db.doc('posts/' + b.dataset.id).update({ok:!p.ok})); },
   del: (b) => { S.cd = b.dataset.k; },
   delok: async (b) => { const [t, id] = b.dataset.k.split(':'); S.cd = null; const col = {g:'guests', d:'dishes', p:'posts'}[t], src = (t === 'g' ? S.guests : t === 'd' ? S.dishes : S.posts).get(id);
-    const ok = await w(async () => { await S.db.doc(col + '/' + id).delete(); const tg = (t === 'd' ? 'dish:' : 'post:') + id; if (t !== 'g') for (const m of S.msgs.filter((x) => x.target === tg)) await S.db.doc('msgs/' + m.id).delete(); });
+    const ok = await w(async () => { await S.db.doc(col + '/' + id).delete(); if (t === 'g') { for (const [did, d] of S.dishes) if (d.by === id && !d.virtual) await (d.ask ? S.db.doc('dishes/' + did).update({by:null, byName:''}) : S.db.doc('dishes/' + did).delete()); try { await S.db.doc('diets/' + id).delete(); } catch (e) {} } const tg = (t === 'd' ? 'dish:' : 'post:') + id; if (t !== 'g') for (const m of S.msgs.filter((x) => x.target === tg)) await S.db.doc('msgs/' + m.id).delete(); });
     if (ok && src && t !== 'p') logAct(t === 'd' ? 'removeu o item: ' + src.name : 'removeu a resposta de ' + src.name); },
   evtoggle: () => { S.editEv = !S.editEv; if (S.editEv) { const i = S.info; Object.assign(D, {ev_title:i.title, ev_hosts:i.hosts, ev_date:i.date, ev_time:i.time, ev_place:i.place, ev_close:i.closeAt || '', ev_note:i.note}); CATS.forEach((c) => { D['ev_n_' + c.id] = i.needs[c.id] || ''; }); } },
   evsave: async () => { const needs = {}; CATS.forEach((c) => { const n = +D['ev_n_' + c.id]; if (n > 0) needs[c.id] = n; });
