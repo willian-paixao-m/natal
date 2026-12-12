@@ -8,7 +8,7 @@ window.FIREBASE_CONFIG = {
   appId: "1:1055952167180:web:4248d56a3c123cdb696929"
 };
 // E-mails Google (Gmail) de quem é anfitrião: só estes editam o convite e leem a aba Atividade.
-window.HOST_EMAILS = ["EMAIL_DO_WILLIAN@gmail.com", "EMAIL_DA_CAMILA@gmail.com"];
+window.HOST_EMAILS = ["willianpaixaomesquita@gmail.com", "camilabettio@hotmail.com"];
 // Número que recebe as respostas por WhatsApp (com DDI e DDD, só números). Ex.: 5511999999999
 window.WA_NUMBER = "";
 window.WA_LIST = [{nome: "Willian", n: "5511996352422"}, {nome: "Camila", n: "5514991474294"}];
