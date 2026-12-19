@@ -103,7 +103,7 @@ textarea{resize:vertical;min-height:70px}
 @media(max-width:600px){.lbl{font-size:9px;padding:3px 7px 2px;letter-spacing:.08em}.lbl span{margin-left:4px}}
 </style>
 <div class="wrap"><section class="card room" aria-label="A mesa do nosso Natal">
-  <div class="hint"><span>Toque numa mesa para ver o que já vai ter</span><button type="button" id="music" aria-pressed="false">🎵 Tocar música</button><button type="button" id="motion" aria-pressed="true">Pausar movimento</button></div>
+  <div class="hint"><span>Toque numa mesa para ver o que já vai ter</span><button type="button" id="music" aria-pressed="false">🔇 Ativar música</button><button type="button" id="motion" aria-pressed="true">Pausar movimento</button></div>
   <div class="scene" id="sceneBox"><canvas id="scene" role="img" aria-label="Sala de Natal com mesa de entradas, mesa principal, doces, bar e árvore. Os convidados confirmados caminham pela sala e ficam perto da mesa do que vão levar."></canvas><div id="labels"></div></div>
   <p class="petnote">Nossos saguis, lagartos e um saruê moram aqui e circulam pela casa. Quem tiver receio de bicho, pode avisar no mural.</p>
   <div id="zpanel"></div>
@@ -677,7 +677,7 @@ const mus = (() => {
   };
 })();
 const mu = $('#music'); let muted = false;
-const showMu = () => { mu.textContent = mus.on ? '🔇 Mutar música' : '🎵 Tocar música'; mu.setAttribute('aria-pressed', mus.on); };
+const showMu = () => { mu.textContent = mus.on ? '🔊 Mutar música' : '🔇 Ativar música'; mu.setAttribute('aria-pressed', mus.on); };
 mu.addEventListener('click', () => { if (mus.on) { muted = true; mus.stop(); } else { muted = false; mus.start(); } showMu(); });
 const GEV = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
 const dropG = () => GEV.forEach((e) => removeEventListener(e, firstGesture, true));
