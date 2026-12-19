@@ -265,8 +265,13 @@ const GH = {
 };
 const DEF = {title:'Natal em Família',hosts:'Willian & Camila',date:'Quinta-feira, 24 de dezembro de 2026',time:'19:00',place:'Rua das Graúnas, 285 - Chácaras Bartira',
   note:'🎅✨ Natal é tempo de reunir quem amamos, celebrar a vida e renovar a esperança.\n\nVamos nos encontrar em família para celebrar o nascimento de Jesus, compartilhar alegria e criar mais boas memórias juntos!\n\nContamos com vocês! ❤️\nConfirmem presença e ajudem a montar a nossa mesa: vejam o que cada um pode levar e deem suas ideias.',closeAt:'',needs:{}};
-const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'principal',name:'Massa'},{cat:'alcool',name:'Algumas bebidinhas'}];
-const withHouse = (m) => { HOUSE.forEach((h, i) => { if (![...m.values()].some((d) => d.by === '__house' && nz(d.name) === nz(h.name))) m.set('h_' + i, {...h, by:'__house', byName:'A casa', at:0, note:'', veg:false, ask:false, virtual:true}); }); return m; };
+const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'acomp',name:'Salada'},{cat:'principal',name:'Massas'},{cat:'alcool',name:'Algumas bebidinhas'}];
+const PREDISH = [{cat:'sobremesa',name:'Pudim',who:'Milena',m:['milena']}];
+const answered = (nm) => { const k = nz(String(nm || '').split(' ')[0]); for (const g of S.guests.values()) if ((g.status === 'yes' || g.status === 'no') && nz(String(g.name || '').split(' ')[0]) === k) return true; return !!(S.rv && (S.rv.status === 'yes' || S.rv.status === 'no') && nz(myName().split(' ')[0]) === k); };
+const withHouse = (m) => { for (const k of [...m.keys()]) if (/^[hv]_/.test(k)) m.delete(k);
+  HOUSE.forEach((h, i) => { m.set('h_' + i, {...h, by:'__house', byName:'A casa', at:0, note:'', veg:false, ask:false, virtual:true}); });
+  PREDISH.forEach((h, i) => { if (!answered(h.who)) m.set('v_' + i, {cat:h.cat, name:h.name, by:'__pre_' + h.m[0], byName:h.who, at:1, note:'', veg:false, ask:false, virtual:true}); });
+  return m; };
 const ST = {yes:'Vou',maybe:'Talvez',no:'Não posso'};
 const S = {db:null,user:null,uid:null,host:false,canWrite:false,loading:true,tab:'quem',info:{...DEF},
   guests:new Map(),dishes:new Map(),posts:new Map(),msgs:[],likes:new Map(),open:new Set(),
@@ -563,7 +568,7 @@ function groups() {
   if (S.uid && S.rv && S.rv.status === 'yes') out.push([S.uid, S.rv.adults, S.rv.kids]);
   return out;
 }
-const PRE = [{k:'p_wilson', nm:'Wilson', m:['wilson']}, {k:'p_andreia', nm:'Andréia', m:['andreia']}, {k:'p_heloisa', nm:'Heloisa', m:['heloisa']}, {k:'p_bel', nm:'Bel', m:['bel']}, {k:'p_vo', nm:'Vó', m:['vo', 'vovo']}, {k:'p_gui', nm:'Guilherme', m:['guilherme', 'gui']}, {k:'p_ana', nm:'Ana', m:['ana']}];
+const PRE = [{k:'p_wilson', nm:'Wilson', m:['wilson']}, {k:'p_andreia', nm:'Andréia', m:['andreia']}, {k:'p_heloisa', nm:'Heloisa', m:['heloisa']}, {k:'p_bel', nm:'Bel', m:['bel']}, {k:'p_vo', nm:'Vó', m:['vo', 'vovo']}, {k:'p_gui', nm:'Guilherme', m:['guilherme', 'gui']}, {k:'p_ana', nm:'Ana', m:['ana']}, {k:'p_milena', nm:'Milena', m:['milena']}];
 function syncFigs() {
   const want = [['h1', null, {}], ['h2', null, {}]]; let n = 0;
   for (const [id, a, k] of groups()) {
@@ -828,7 +833,7 @@ size(); render();
     S.host = !!((await user.canEdit()) || (await user.isOwner()));
     S.canWrite = (await user.can('data.write')) !== false && !!S.uid;
     db.doc('event/info').onSnapshot((s) => { S.info = s.exists ? {...DEF, ...s.data(), needs:(s.data().needs || {})} : {...DEF}; render(); }, () => {});
-    listen('guests', (s) => { S.guests = mapOf(s); clearTimeout(timer); });
+    listen('guests', (s) => { S.guests = mapOf(s); S.dishes = withHouse(S.dishes); clearTimeout(timer); });
     listen('dishes', (s) => { S.dishes = withHouse(mapOf(s)); });
     listen('posts', (s) => { S.posts = mapOf(s); });
     listen('likes', (s) => { S.likes = mapOf(s); });
