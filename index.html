@@ -256,7 +256,7 @@ const ZONES = [
 ];
 const ZMAP = {entrada:'entrada',principal:'mesa',acomp:'mesa',sobremesa:'doces',bebida:'bar',alcool:'bar'};
 const GROUP = {eat:['entrada','principal','acomp','sobremesa'], drink:['bebida','alcool']};
-const EAT_DEF = [['Salada','acomp'],['Farofa','acomp'],['Maionese','acomp'],['Torta salgada','entrada'],['Pavê','sobremesa'],['Rabanada','sobremesa'],['Frutas','sobremesa']];
+const EAT_DEF = [['Salada','acomp'],['Farofa','acomp'],['Maionese','acomp'],['Torta salgada','entrada'],['Pavê','sobremesa'],['Rabanada','sobremesa'],['Salpicão','acomp'],['Panetone','sobremesa'],['Frutas','sobremesa']];
 const DRINK_DEF = [['Suco','bebida'],['Refrigerante','bebida'],['Água com gás','bebida'],['Vinho ou espumante','alcool']];
 const OWN_CATS = {eat:[['principal','Prato principal'],['entrada','Entrada'],['acomp','Acompanhamento'],['sobremesa','Sobremesa']], drink:[['bebida','Sem álcool'],['alcool','Com álcool']]};
 const GH = {
@@ -265,7 +265,7 @@ const GH = {
 };
 const DEF = {title:'Natal em Família',hosts:'Willian & Camila',date:'Quinta-feira, 24 de dezembro de 2026',time:'19:00',place:'Rua das Graúnas, 285 - Chácaras Bartira',
   note:'🎅✨ Natal é tempo de reunir quem amamos, celebrar a vida e renovar a esperança.\n\nVamos nos encontrar em família para celebrar o nascimento de Jesus, compartilhar alegria e criar mais boas memórias juntos!\n\nContamos com vocês! ❤️\nConfirmem presença e ajudem a montar a nossa mesa: vejam o que cada um pode levar e deem suas ideias.',closeAt:'',needs:{}};
-const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'acomp',name:'Salada'},{cat:'principal',name:'Massas'},{cat:'alcool',name:'Algumas bebidinhas'}];
+const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'acomp',name:'Salada'},{cat:'principal',name:'Massa'},{cat:'alcool',name:'Algumas bebidinhas'}];
 const PREDISH = [{cat:'sobremesa',name:'Pudim',who:'Milena',m:['milena']}];
 const answered = (nm) => { const k = nz(String(nm || '').split(' ')[0]); for (const g of S.guests.values()) if ((g.status === 'yes' || g.status === 'no') && nz(String(g.name || '').split(' ')[0]) === k) return true; return !!(S.rv && (S.rv.status === 'yes' || S.rv.status === 'no') && nz(myName().split(' ')[0]) === k); };
 const withHouse = (m) => { for (const k of [...m.keys()]) if (/^[hv]_/.test(k)) m.delete(k);
