@@ -390,8 +390,7 @@ function rsvpHTML() {
   ${show ? stp('adults', 'Adultos') + stp('kids', 'Crianças') : ''}
   ${yes ? `<p class="sub" style="margin:18px 0 0">Nossa mesa é feita de partilha. Você pode escolher mais de um prato ou bebida, ou contar a sua ideia.</p>${house.length ? `<p class="sub" style="margin:6px 0 0">Por conta da casa: <b>${esc(house.join(', '))}</b>.</p>` : ''}${slotHTML('eat')}${slotHTML('drink')}` : ''}
   ${show ? `<label class="f">Restrição alimentar ou alergia (só os anfitriões veem)<input data-d="rvdiet" placeholder="Ex.: sem glúten, alergia a amendoim"></label>
-  <label class="f">Carona<select data-d="rvride"><option value="">Não preciso de carona</option><option value="need">Preciso de carona</option><option value="offer">Posso dar carona</option></select></label>
-  ${val('rvride') === 'offer' ? '<label class="f">Quantas vagas livres?<input type="number" min="1" max="8" inputmode="numeric" data-d="rvseats"></label>' : ''}` : ''}
+  ` : ''}
   <label class="f">Recado para os anfitriões (opcional)<textarea data-d="rvnote" placeholder="Horário de chegada, uma ideia, um recado…"></textarea></label>
   <div class="savebar"><p class="need" id="need"${miss.length ? '' : ' hidden'}>Para confirmar, falta escolher ${miss.join(' e ')}.</p><div class="row" style="margin:0"><button class="btn" data-act="saverv"${can ? '' : ' disabled'}${miss.length ? ' aria-describedby="need"' : ''}>Salvar resposta</button>${g.status ? '<button class="btn alt" data-act="cancelrv">Cancelar</button>' : ''}</div></div></div>`;
 }
@@ -399,7 +398,7 @@ function rsvpHTML() {
 function tabsHTML() {
   const seen = (() => { try { return +localStorage.getItem('natal_seen') || 0; } catch (e) { return 0; } })();
   const n = S.host && S.tab !== 'log' ? S.log.filter((e) => e.at > seen && e.by !== S.uid).length : 0;
-  const T = [['quem', S.host ? 'Quem vem' : 'Caronas'], ['menu', 'Pratos e bebidas'], ['papo', 'Conversa']].concat(S.host ? [['log', 'Atividade' + (n ? ` (${n})` : '')]] : []);
+  const T = (S.host ? [['quem', 'Quem vem']] : []).concat([['menu', 'Pratos e bebidas'], ['papo', 'Conversa']]).concat(S.host ? [['log', 'Atividade' + (n ? ` (${n})` : '')]] : []);
   return T.map(([k, l]) => `<button data-act="tab" data-v="${k}" aria-pressed="${S.tab === k}">${l}</button>`).join('');
 }
 function viewLog() {
@@ -411,7 +410,7 @@ function viewLog() {
 function gRow(g) {
   const p = g.status === 'no' ? '' : plural(pplOf(g), 'pessoa', 'pessoas');
   const rm = S.host && g.id !== S.uid ? (S.cd === 'g:' + g.id ? `<button class="btn red sm" data-act="delok" data-k="g:${g.id}">Confirmar</button>` : `<button class="lk" data-act="del" data-k="g:${g.id}">remover</button>`) : '';
-  return `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b>${g.manual ? ' <span class="tag">via WhatsApp</span>' : ''}<small>${esc(p)}${g.ride === 'offer' ? (p ? ' · ' : '') + '🚗 oferece ' + plural(+g.seats || 1, 'vaga', 'vagas') : g.ride === 'need' ? (p ? ' · ' : '') + '🙋 precisa de carona' : ''}${g.note ? ' · ' + esc(g.note) : ''}</small></div>${rm}</div>`;
+  return `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b>${g.manual ? ' <span class="tag">via WhatsApp</span>' : ''}<small>${esc(p)}${g.note ? ' · ' + esc(g.note) : ''}</small></div>${rm}</div>`;
 }
 function evForm() {
   const F = (k, l, ph) => `<label class="f">${l}<input data-d="ev_${k}" placeholder="${ph || ''}"></label>`;
@@ -436,8 +435,7 @@ function viewQuem() {
   }
   const dl = S.host ? [...S.diets.values()].filter((x) => x.text) : [];
   if (S.host && dl.length) host += `<div class="card" style="margin-top:12px"><h2>Restrições e alergias</h2>${dl.map((x) => `<p class="sub" style="margin:4px 0"><b>${esc(x.name)}</b>: ${esc(x.text)}</p>`).join('')}<p class="sub" style="margin-top:8px">Só vocês, anfitriões, veem esta lista.</p></div>`;
-  const rides = gs.filter((g) => g.status !== 'no' && g.ride), rideHTML = rides.length ? `<h3 class="gh">Caronas<span>${rides.length}</span></h3>` + rides.map((g) => `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b><small>${g.ride === 'offer' ? '🚗 oferece ' + plural(+g.seats || 1, 'vaga', 'vagas') : '🙋 precisa de carona'}</small></div></div>`).join('') : '';
-  return `${S.host && closeTs() && Date.now() >= closeTs() ? '<div class="banner">As respostas estão encerradas para os convidados. Vocês ainda podem editar tudo.</div>' : ''}${S.host ? (grp('yes', 'Vão') + grp('maybe', 'Talvez') + grp('no', 'Não podem') || '<p class="empty">Ninguém respondeu ainda.</p>') : (rideHTML ? '' : '<p class="empty">Ninguém combinou carona ainda. Quem precisar ou puder oferecer, avisa na resposta.</p>')}${rideHTML}${host}`;
+  return `${S.host && closeTs() && Date.now() >= closeTs() ? '<div class="banner">As respostas estão encerradas para os convidados. Vocês ainda podem editar tudo.</div>' : ''}${S.host ? (grp('yes', 'Vão') + grp('maybe', 'Talvez') + grp('no', 'Não podem') || '<p class="empty">Ninguém respondeu ainda.</p>') : ''}${host}`;
 }
 function thread(target) {
   const l = S.msgs.filter((m) => m.target === target).sort((a, b) => a.at - b.at);
@@ -565,7 +563,7 @@ function groups() {
   if (S.uid && S.rv && S.rv.status === 'yes') out.push([S.uid, S.rv.adults, S.rv.kids]);
   return out;
 }
-const PRE = [{k:'p_wilson', nm:'Wilson', m:['wilson']}, {k:'p_andreia', nm:'Andréia', m:['andreia']}, {k:'p_heloisa', nm:'Heloisa', m:['heloisa']}, {k:'p_bel', nm:'Bel', m:['bel']}, {k:'p_vo', nm:'Vó', m:['vo', 'vovo']}];
+const PRE = [{k:'p_wilson', nm:'Wilson', m:['wilson']}, {k:'p_andreia', nm:'Andréia', m:['andreia']}, {k:'p_heloisa', nm:'Heloisa', m:['heloisa']}, {k:'p_bel', nm:'Bel', m:['bel']}, {k:'p_vo', nm:'Vó', m:['vo', 'vovo']}, {k:'p_gui', nm:'Guilherme', m:['guilherme', 'gui']}, {k:'p_ana', nm:'Ana', m:['ana']}];
 function syncFigs() {
   const want = [['h1', null, {}], ['h2', null, {}]]; let n = 0;
   for (const [id, a, k] of groups()) {
@@ -711,6 +709,7 @@ function zoneHTML() {
 
 /* ---------- Render ---------- */
 function render() {
+  if (!S.host && S.tab === 'quem') S.tab = 'menu';
   S.closed = isClosed(); const a = document.activeElement, key = a && a.dataset ? a.dataset.d : null, ss = a && a.selectionStart, se = a && a.selectionEnd;
   $('#hero').innerHTML = heroHTML();
   $('#msg').innerHTML = S.err ? `<div class="err" role="alert">${esc(S.err)}</div>` : '';
