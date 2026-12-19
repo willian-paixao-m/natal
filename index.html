@@ -184,6 +184,7 @@ textarea{resize:vertical;min-height:70px}
 .okl{margin:8px 0 0;color:var(--pine)}
 .need{margin:14px 0 0;font-size:13px;color:var(--gold)}
 .savebar{position:sticky;bottom:0;z-index:6;margin:12px -20px -20px;padding:22px 20px 18px;background:linear-gradient(to bottom,rgba(75,11,23,0),rgba(75,11,23,.97) 38%);border-radius:0 0 6px 6px}
+.savebar .need{margin:0 0 8px}
 .savebar .btn{box-shadow:0 4px 14px rgba(0,0,0,.45)}
 </style>
 <style>
@@ -392,8 +393,7 @@ function rsvpHTML() {
   <label class="f">Carona<select data-d="rvride"><option value="">Não preciso de carona</option><option value="need">Preciso de carona</option><option value="offer">Posso dar carona</option></select></label>
   ${val('rvride') === 'offer' ? '<label class="f">Quantas vagas livres?<input type="number" min="1" max="8" inputmode="numeric" data-d="rvseats"></label>' : ''}` : ''}
   <label class="f">Recado para os anfitriões (opcional)<textarea data-d="rvnote" placeholder="Horário de chegada, uma ideia, um recado…"></textarea></label>
-  ${miss.length ? `<p class="need" id="need">Para confirmar, falta escolher ${miss.join(' e ')}.</p>` : ''}
-  <div class="row savebar"><button class="btn" data-act="saverv"${can ? '' : ' disabled'}${miss.length ? ' aria-describedby="need"' : ''}>Salvar resposta</button>${g.status ? '<button class="btn alt" data-act="cancelrv">Cancelar</button>' : ''}</div></div>`;
+  <div class="savebar"><p class="need" id="need"${miss.length ? '' : ' hidden'}>Para confirmar, falta escolher ${miss.join(' e ')}.</p><div class="row" style="margin:0"><button class="btn" data-act="saverv"${can ? '' : ' disabled'}${miss.length ? ' aria-describedby="need"' : ''}>Salvar resposta</button>${g.status ? '<button class="btn alt" data-act="cancelrv">Cancelar</button>' : ''}</div></div></div>`;
 }
 
 function tabsHTML() {
@@ -565,13 +565,17 @@ function groups() {
   if (S.uid && S.rv && S.rv.status === 'yes') out.push([S.uid, S.rv.adults, S.rv.kids]);
   return out;
 }
+const PRE = [{k:'p_wilson', nm:'Wilson', m:['wilson']}, {k:'p_andreia', nm:'Andréia', m:['andreia']}, {k:'p_heloisa', nm:'Heloisa', m:['heloisa']}, {k:'p_bel', nm:'Bel', m:['bel']}, {k:'p_vo', nm:'Vó', m:['vo', 'vovo']}];
 function syncFigs() {
   const want = [['h1', null, {}], ['h2', null, {}]]; let n = 0;
   for (const [id, a, k] of groups()) {
-    const z = firstZone(id);
+    const z = null; /* todos circulam pelo salão */
     for (let i = 0; i < a && n < 36; i++, n++) want.push([id + '_a' + i, z, {me:id === S.uid && i === 0, nm:i === 0 ? String((id === S.uid ? myName() : (S.guests.get(id) || {}).name) || '').split(' ')[0] : ''}]);
     for (let i = 0; i < k && n < 36; i++, n++) want.push([id + '_k' + i, z, {kid:1, lead:z ? null : id + '_a0'}]);
   }
+  const said = new Set(); for (const [id, g] of S.guests) if (g.status === 'yes' || g.status === 'no') said.add(nz(String(g.name || '').split(' ')[0]));
+  if (S.uid && S.rv && (S.rv.status === 'yes' || S.rv.status === 'no')) said.add(nz(myName().split(' ')[0]));
+  for (const q of PRE) if (!q.m.some((x) => said.has(x))) want.push([q.k, null, {nm:q.nm}]);
   const keep = new Set(want.map((q) => q[0])); for (const k of [...figs.keys()]) if (!keep.has(k)) figs.delete(k);
   const cnt = {};
   for (const [k, z, o] of want) {
@@ -638,17 +642,38 @@ const mus = (() => {
   const N = {C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99};
   const JB = [['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2]];
   const WW = [['G4',1],['C5',1],['C5',.5],['D5',.5],['C5',.5],['B4',.5],['A4',1],['A4',1],['A4',1],['D5',1],['D5',.5],['E5',.5],['D5',.5],['C5',.5],['B4',1],['G4',1],['G4',1],['E5',1],['E5',.5],['F5',.5],['E5',.5],['D5',.5],['C5',1],['A4',1],['G4',.5],['G4',.5],['A4',1],['D5',1],['B4',1],['C5',3]];
-  let ac = null, on = false, tm = null, vol = null;
-  const play = (f, t, d) => { const o = ac.createOscillator(), g = ac.createGain(), o2 = ac.createOscillator(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d * 0.95 + 0.25); o.connect(g); o2.connect(g); g.connect(vol); o.start(t); o2.start(t); o.stop(t + d + 0.4); o2.stop(t + d + 0.4); };
-  const loop = (i) => { if (!on) return; const song = i % 2 ? WW : JB, beat = 0.34; let t = ac.currentTime + 0.1; for (const [n, b] of song) { play(N[n], t, b * beat); t += b * beat; } tm = setTimeout(() => loop(i + 1), (t - ac.currentTime) * 1000 + 900); };
-  const open = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; ac = new A(); vol = ac.createGain(); vol.gain.value = 0.16; vol.connect(ac.destination); } return true; };
+  /* Gera a melodia como arquivo de áudio (WAV) e toca num <audio>: funciona no iPhone mesmo com o modo silencioso. */
+  const SR = 22050, BEAT = 0.34, GAP = 1.2;
+  const tri = (x) => 2 * Math.abs(2 * (x - Math.floor(x + 0.5))) - 1;
+  const build = () => {
+    let secs = 0; [JB, WW].forEach((sg) => { sg.forEach(([, b]) => { secs += b * BEAT; }); secs += GAP; });
+    const len = Math.ceil((secs + 0.6) * SR), buf = new Float32Array(len); let t0 = 0;
+    for (const sg of [JB, WW]) {
+      for (const [n, b] of sg) {
+        const f = N[n], d = b * BEAT, tail = d * 0.95 + 0.25, tot = d + 0.4, s0 = Math.floor(t0 * SR), cnt = Math.floor(tot * SR);
+        for (let i = 0; i < cnt && s0 + i < len; i++) {
+          const a = i / SR, env = a < 0.01 ? 0.0001 * Math.pow(5000, a / 0.01) : (a < tail ? 0.5 * Math.pow(0.0002, (a - 0.01) / (tail - 0.01)) : 0);
+          buf[s0 + i] += (tri(a * f) + Math.sin(2 * Math.PI * 2 * f * a)) * env;
+        }
+        t0 += d;
+      }
+      t0 += GAP;
+    }
+    let pk = 0; for (let i = 0; i < len; i++) { const v = Math.abs(buf[i]); if (v > pk) pk = v; }
+    const g = pk ? 0.55 / pk : 1, dv = new DataView(new ArrayBuffer(44 + len * 2)), W = (o, t) => { for (let i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+    W(0, 'RIFF'); dv.setUint32(4, 36 + len * 2, true); W(8, 'WAVE'); W(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, SR, true); dv.setUint32(28, SR * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); W(36, 'data'); dv.setUint32(40, len * 2, true);
+    for (let i = 0; i < len; i++) dv.setInt16(44 + i * 2, Math.max(-1, Math.min(1, buf[i] * g)) * 32767, true);
+    return URL.createObjectURL(new Blob([dv], {type:'audio/wav'}));
+  };
+  let el = null, on = false;
+  const ensure = () => { if (el) return el; el = new Audio(); el.id = 'musica'; el.loop = true; el.preload = 'auto'; el.volume = 0.75; el.setAttribute('playsinline', ''); el.src = build(); el.style.display = 'none'; document.body.appendChild(el); return el; };
+  const tryPlay = () => { const p = ensure().play(); if (p && p.catch) p.catch(() => { on = false; if (typeof showMu === 'function') showMu(); }); };
   return {
     get on() { return on; },
-    start() { if (on || !open()) return false; on = true; ac.resume(); loop(0); return true; },
-    stop() { if (!on) return; on = false; clearTimeout(tm); const old = ac; ac = null; old.close(); },
-    ready() { return !!ac && ac.state === 'running'; },
-    resume() { if (ac && ac.state !== 'running') ac.resume(); },
-    probe() { if (!open()) return false; const ok = ac.state === 'running'; if (!ok && !on) { ac.close(); ac = null; } return ok; }
+    start() { if (on) return true; on = true; try { tryPlay(); } catch (e) { on = false; return false; } return true; },
+    stop() { on = false; if (el) el.pause(); },
+    ready() { return !!el && !el.paused; },
+    resume() { if (on && el && el.paused) tryPlay(); }
   };
 })();
 const mu = $('#music'); let muted = false;
@@ -662,7 +687,7 @@ function firstGesture(ev) {
   if (!mus.on) { mus.start(); showMu(); } else mus.resume();
   setTimeout(() => { if (mus.ready()) dropG(); }, 350);
 }
-if (!muted && mus.probe()) { mus.start(); }
+if (!muted) mus.start();
 GEV.forEach((e) => addEventListener(e, firstGesture, true));
 showMu();
 mb.addEventListener('click', () => { motion = !motion; mb.textContent = motion ? 'Pausar movimento' : 'Retomar movimento'; mb.setAttribute('aria-pressed', motion); kick(); draw(); });
