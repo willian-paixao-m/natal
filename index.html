@@ -10,7 +10,7 @@
 <meta property="og:title" content="Natal em Família · 24/12">
 <meta property="og:description" content="Willian &amp; Camila convidam você. Abra a carta e confirme sua presença.">
 <meta property="og:url" content="https://willian-paixao-m.github.io/natal/">
-<meta property="og:image" content="https://willian-paixao-m.github.io/natal/preview.png?v=2">
+<meta property="og:image" content="https://willian-paixao-m.github.io/natal/preview.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -263,7 +263,7 @@ const GH = {
   eat:['A receita da vovó que todo mundo pede de novo…','O sabor que lembra o Natal da sua infância…','Aquele prato que deixa a casa em silêncio de tão bom…','Algo feito com carinho para dividir com todos…'],
   drink:['Um brinde à união: o que vai no copo?','A bebida que combina com risadas até tarde…','Algo gelado, ou quentinho, para celebrar juntos…','O que você levantaria no brinde da meia-noite?']
 };
-const DEF = {title:'Natal em Família',hosts:'Willian & Camila',date:'Quinta-feira, 24 de dezembro de 2026',time:'15:00',place:'Rua das Graúnas, 285 - Chácaras Bartira',
+const DEF = {title:'Natal em Família',hosts:'Willian & Camila',date:'Quinta-feira, 24 de dezembro de 2026',time:'19:00',place:'Rua das Graúnas, 285 - Chácaras Bartira',
   note:'🎅✨ Natal é tempo de reunir quem amamos, celebrar a vida e renovar a esperança.\n\nVamos nos encontrar em família para celebrar o nascimento de Jesus, compartilhar alegria e criar mais boas memórias juntos!\n\nContamos com vocês! ❤️\nConfirmem presença e ajudem a montar a nossa mesa: vejam o que cada um pode levar e deem suas ideias.',closeAt:'',needs:{}};
 const HOUSE = [{cat:'principal',name:'Assado de Natal'},{cat:'principal',name:'Massa'},{cat:'alcool',name:'Algumas bebidinhas'}];
 const withHouse = (m) => { HOUSE.forEach((h, i) => { if (![...m.values()].some((d) => d.by === '__house' && nz(d.name) === nz(h.name))) m.set('h_' + i, {...h, by:'__house', byName:'A casa', at:0, note:'', veg:false, ask:false, virtual:true}); }); return m; };
@@ -304,7 +304,7 @@ async function w(fn) {
 let toastT = 0;
 const toast = (m) => { const t = $('#toast'); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3400); };
 const EV_DATE = '2026-12-24';
-const evStart = () => { const m = String(S.info.time || '15:00').match(/(\d{1,2})\s*[:hH]?\s*(\d{2})?/), hh = String(m ? m[1] : 15).padStart(2, '0'), mm = String(m && m[2] ? m[2] : '00'); return Date.parse(`${EV_DATE}T${hh}:${mm}:00-03:00`); };
+const evStart = () => { const m = String(S.info.time || '19:00').match(/(\d{1,2})\s*[:hH]?\s*(\d{2})?/), hh = String(m ? m[1] : 19).padStart(2, '0'), mm = String(m && m[2] ? m[2] : '00'); return Date.parse(`${EV_DATE}T${hh}:${mm}:00-03:00`); };
 const compact = (t) => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, '');
 function countdown() { const today = new Date().toLocaleDateString('en-CA', {timeZone:'America/Sao_Paulo'}), d = Math.round((Date.parse(EV_DATE) - Date.parse(today)) / 86400000); return d > 1 ? `Faltam ${d} dias` : d === 1 ? 'É amanhã!' : d === 0 ? 'É hoje! 🎄' : 'Feliz Natal! 🎄'; }
 function actsHTML() {
@@ -399,7 +399,7 @@ function rsvpHTML() {
 function tabsHTML() {
   const seen = (() => { try { return +localStorage.getItem('natal_seen') || 0; } catch (e) { return 0; } })();
   const n = S.host && S.tab !== 'log' ? S.log.filter((e) => e.at > seen && e.by !== S.uid).length : 0;
-  const T = [['quem', 'Quem vem'], ['menu', 'Pratos e bebidas'], ['papo', 'Conversa']].concat(S.host ? [['log', 'Atividade' + (n ? ` (${n})` : '')]] : []);
+  const T = [['quem', S.host ? 'Quem vem' : 'Caronas'], ['menu', 'Pratos e bebidas'], ['papo', 'Conversa']].concat(S.host ? [['log', 'Atividade' + (n ? ` (${n})` : '')]] : []);
   return T.map(([k, l]) => `<button data-act="tab" data-v="${k}" aria-pressed="${S.tab === k}">${l}</button>`).join('');
 }
 function viewLog() {
@@ -437,7 +437,7 @@ function viewQuem() {
   const dl = S.host ? [...S.diets.values()].filter((x) => x.text) : [];
   if (S.host && dl.length) host += `<div class="card" style="margin-top:12px"><h2>Restrições e alergias</h2>${dl.map((x) => `<p class="sub" style="margin:4px 0"><b>${esc(x.name)}</b>: ${esc(x.text)}</p>`).join('')}<p class="sub" style="margin-top:8px">Só vocês, anfitriões, veem esta lista.</p></div>`;
   const rides = gs.filter((g) => g.status !== 'no' && g.ride), rideHTML = rides.length ? `<h3 class="gh">Caronas<span>${rides.length}</span></h3>` + rides.map((g) => `<div class="gr">${av(g.name)}<div class="t"><b>${esc(g.name)}</b><small>${g.ride === 'offer' ? '🚗 oferece ' + plural(+g.seats || 1, 'vaga', 'vagas') : '🙋 precisa de carona'}</small></div></div>`).join('') : '';
-  return `${S.host && closeTs() && Date.now() >= closeTs() ? '<div class="banner">As respostas estão encerradas para os convidados. Vocês ainda podem editar tudo.</div>' : ''}${grp('yes', 'Vão') + grp('maybe', 'Talvez') + grp('no', 'Não podem') || '<p class="empty">Ninguém respondeu ainda. Seja o primeiro!</p>'}${rideHTML}${host}`;
+  return `${S.host && closeTs() && Date.now() >= closeTs() ? '<div class="banner">As respostas estão encerradas para os convidados. Vocês ainda podem editar tudo.</div>' : ''}${S.host ? (grp('yes', 'Vão') + grp('maybe', 'Talvez') + grp('no', 'Não podem') || '<p class="empty">Ninguém respondeu ainda.</p>') : (rideHTML ? '' : '<p class="empty">Ninguém combinou carona ainda. Quem precisar ou puder oferecer, avisa na resposta.</p>')}${rideHTML}${host}`;
 }
 function thread(target) {
   const l = S.msgs.filter((m) => m.target === target).sort((a, b) => a.at - b.at);
