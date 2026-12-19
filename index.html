@@ -183,6 +183,8 @@ textarea{resize:vertical;min-height:70px}
 .ownw input:not(:placeholder-shown)~.ghost{display:none}
 .okl{margin:8px 0 0;color:var(--pine)}
 .need{margin:14px 0 0;font-size:13px;color:var(--gold)}
+.savebar{position:sticky;bottom:0;z-index:6;margin:12px -20px -20px;padding:22px 20px 18px;background:linear-gradient(to bottom,rgba(75,11,23,0),rgba(75,11,23,.97) 38%);border-radius:0 0 6px 6px}
+.savebar .btn{box-shadow:0 4px 14px rgba(0,0,0,.45)}
 </style>
 <style>
 #env{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center;background:var(--grain),radial-gradient(90% 60% at 50% 20%,#8a1f33,transparent 65%),#3a0610;transition:opacity .9s ease,visibility .9s}
@@ -391,7 +393,7 @@ function rsvpHTML() {
   ${val('rvride') === 'offer' ? '<label class="f">Quantas vagas livres?<input type="number" min="1" max="8" inputmode="numeric" data-d="rvseats"></label>' : ''}` : ''}
   <label class="f">Recado para os anfitriões (opcional)<textarea data-d="rvnote" placeholder="Horário de chegada, uma ideia, um recado…"></textarea></label>
   ${miss.length ? `<p class="need" id="need">Para confirmar, falta escolher ${miss.join(' e ')}.</p>` : ''}
-  <div class="row" style="margin-top:12px"><button class="btn" data-act="saverv"${can ? '' : ' disabled'}${miss.length ? ' aria-describedby="need"' : ''}>Salvar resposta</button>${g.status ? '<button class="btn alt" data-act="cancelrv">Cancelar</button>' : ''}</div></div>`;
+  <div class="row savebar"><button class="btn" data-act="saverv"${can ? '' : ' disabled'}${miss.length ? ' aria-describedby="need"' : ''}>Salvar resposta</button>${g.status ? '<button class="btn alt" data-act="cancelrv">Cancelar</button>' : ''}</div></div>`;
 }
 
 function tabsHTML() {
@@ -645,15 +647,23 @@ const mus = (() => {
     start() { if (on || !open()) return false; on = true; ac.resume(); loop(0); return true; },
     stop() { if (!on) return; on = false; clearTimeout(tm); const old = ac; ac = null; old.close(); },
     ready() { return !!ac && ac.state === 'running'; },
+    resume() { if (ac && ac.state !== 'running') ac.resume(); },
     probe() { if (!open()) return false; const ok = ac.state === 'running'; if (!ok && !on) { ac.close(); ac = null; } return ok; }
   };
 })();
 const mu = $('#music'); let muted = false;
 const showMu = () => { mu.textContent = mus.on ? '🔇 Mutar música' : '🎵 Tocar música'; mu.setAttribute('aria-pressed', mus.on); };
 mu.addEventListener('click', () => { if (mus.on) { muted = true; mus.stop(); } else { muted = false; mus.start(); } showMu(); });
-const firstGesture = () => { if (!muted && !mus.on) { mus.start(); showMu(); } ['pointerdown', 'keydown', 'touchstart'].forEach((e) => removeEventListener(e, firstGesture, true)); };
+const GEV = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+const dropG = () => GEV.forEach((e) => removeEventListener(e, firstGesture, true));
+function firstGesture(ev) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest('#music')) return;
+  if (muted) { dropG(); return; }
+  if (!mus.on) { mus.start(); showMu(); } else mus.resume();
+  setTimeout(() => { if (mus.ready()) dropG(); }, 350);
+}
 if (!muted && mus.probe()) { mus.start(); }
-['pointerdown', 'keydown', 'touchstart'].forEach((e) => addEventListener(e, firstGesture, true));
+GEV.forEach((e) => addEventListener(e, firstGesture, true));
 showMu();
 mb.addEventListener('click', () => { motion = !motion; mb.textContent = motion ? 'Pausar movimento' : 'Retomar movimento'; mb.setAttribute('aria-pressed', motion); kick(); draw(); });
 cv.addEventListener('click', (ev) => {
